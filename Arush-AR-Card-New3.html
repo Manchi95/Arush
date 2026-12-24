@@ -230,7 +230,21 @@ function androidIntentUrl(){
 if(TEST){window.__intent=androidIntentUrl;window.__vcard=vcard;}
 function saveContact(){
   burst(innerWidth/2,innerHeight*.45,60);
-  if(ANDROID){ const f=document.createElement("a");f.href="arush.vcf";f.rel="noopener";document.body.appendChild(f);f.click();f.remove(); return; }
+  if(ANDROID){ const f=document.createElement("a");f.href="BEGIN:VCARD
+VERSION:3.0
+N:;Arush;;;
+FN:Arush
+TITLE:Managing Director
+ORG:Arush Industries
+TEL;TYPE=CELL:+94713917040
+EMAIL:info@arush.lk
+URL:https://arush.lk
+URL:https://www.materialinsider.com
+URL:https://www.arushindustries.lk
+URL:https://www.linkedin.com/in/manchana-arush-800098146
+ADR:;;;;;;Sri Lanka
+NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.
+END:VCARD";f.rel="noopener";document.body.appendChild(f);f.click();f.remove(); return; }
   // iPhone / others: the contact card sits inside the link itself, so no server file is needed
   const a=document.createElement("a");a.href="data:text/vcard;charset=utf-8,"+encodeURIComponent(vcard());a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();

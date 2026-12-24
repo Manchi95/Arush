@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARUSH · AR Card</title>
+<meta name="description" content="Place the crystal in your space.">
+<meta name="theme-color" content="#050505">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--gold:#d9ad4a;--gold2:#f3d98a;--ink:#050505}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:#e9e2cf;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body{background:radial-gradient(120% 80% at 50% 38%,#17130a 0%,#070604 55%,#000 100%)}
+.top{position:fixed;top:0;left:0;right:0;z-index:3;padding:calc(env(safe-area-inset-top) + 18px) 22px 0;text-align:center;pointer-events:none}
+.brand{letter-spacing:.55em;font-size:15px;font-weight:600;color:var(--gold2);padding-left:.55em}
+.rule{width:46px;height:1px;margin:10px auto 8px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sub{font-size:10px;letter-spacing:.32em;color:#8a7a52;text-transform:uppercase;padding-left:.32em}
+model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hs{display:block;border:1px solid var(--gold);background:rgba(8,7,4,.78);backdrop-filter:blur(6px);color:var(--gold2);
+  font:600 10px/1 ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  padding:9px 12px 9px 14px;border-radius:2px;white-space:nowrap;transform:translate(14px,-50%);
+  box-shadow:0 0 18px rgba(217,173,74,.28);transition:.2s}
+.hs::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:1px;background:var(--gold)}
+.hs:hover,.hs:active{background:var(--gold);color:#000}
+.hs.l{transform:translate(calc(-100% - 14px),-50%)} .hs.l::before{left:auto;right:-14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 20px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;align-items:center;gap:14px}
+#ar{appearance:none;cursor:pointer;border:1px solid var(--gold);background:linear-gradient(135deg,#f3d98a,#c9992f 55%,#a67c1f);color:#0a0805;
+  font:700 12px/1 ui-sans-serif,system-ui;letter-spacing:.3em;text-transform:uppercase;padding:17px 30px 17px 34px;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:0 8px 40px rgba(217,173,74,.3)}
+#ar[hidden]{display:none}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.links a{color:var(--gold2);text-decoration:none;font:600 10px/1 ui-sans-serif,system-ui;letter-spacing:.24em;text-transform:uppercase;
+  border:1px solid rgba(217,173,74,.5);padding:11px 16px 11px 18px;border-radius:2px;background:rgba(8,7,4,.6)}
+.links a:active{background:var(--gold);color:#000}
+.hint{font-size:10px;letter-spacing:.22em;color:#6e6246;text-transform:uppercase}
+.noscript{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#8a7a52;z-index:2}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">ARUSH</div><div class="rule"></div><div class="sub">Tap the crystal · drag to turn</div></div>
+
+<model-viewer id="mv" src="crystal.glb" alt="Gold perovskite crystal"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="800" rotation-per-second="14deg"
+  camera-orbit="35deg 72deg 1.55m" min-camera-orbit="auto auto 0.8m" max-camera-orbit="auto auto 3m"
+  field-of-view="32deg" exposure="1.15" shadow-intensity="1.1" shadow-softness="0.9" environment-image="neutral" interaction-prompt="none"
+  xr-environment loading="eager">
+  <a class="hs" slot="hotspot-web"  data-position="0.11 0.11 0.11"   data-normal="1 1 1"    href="https://arush.lk" target="_blank" rel="noopener">Website</a>
+  <a class="hs l" slot="hotspot-in" data-position="-0.11 0.11 -0.11" data-normal="-1 1 -1" href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+</model-viewer>
+
+<div class="bar">
+  <button id="ar" slot="ar-button" hidden>View in your space</button>
+  <div class="links">
+    <a href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
+    <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="hint">ABX₃ · a structure worth building on</div>
+</div>
+<div class="noscript" id="ns">Loading the 3D view needs an internet connection.<br>Use the QR on the back of the card to save my contact.</div>
+<script>
+const mv=document.getElementById('mv'), btn=document.getElementById('ar');
+// AR button: shown only when this device can do AR
+mv.addEventListener('load',()=>{ if(mv.canActivateAR) btn.hidden=false; });
+btn.addEventListener('click',()=>mv.activateAR());
+setTimeout(()=>{ if(!customElements.get('model-viewer')) document.getElementById('ns').style.display='grid'; },4000);
+</script>
+</body>
+</html>

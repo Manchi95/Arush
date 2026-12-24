@@ -6,15 +6,15 @@
 <title>ARUSH · AR Card</title>
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Arush — Managing Director, Arush Industries. Official AR business card.">
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<!-- Combined MindAR + Three build (required) -->
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"></script>
 <style>
 :root{--gold:#d9ad4a;--gold2:#f3d98a;--dim:#8a7a52}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#eadfc0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
 #menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:radial-gradient(120% 80% at 50% 35%,#1a1409 0%,#070604 55%,#000 100%);transition:opacity .5s,visibility .5s}
+ background:radial-gradient(120% 80% at 50% 35%,#1a1409 0%,#070604 55%,#000 100%);transition:opacity .45s,visibility .45s}
 #menu.hide{opacity:0;visibility:hidden;pointer-events:none}
 .mark{width:96px;height:96px;margin-bottom:26px;filter:drop-shadow(0 0 22px rgba(217,173,74,.45))}
 .mark circle{fill:none;stroke:var(--gold);stroke-width:1;transform-origin:50px 50px}
@@ -31,28 +31,38 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn small{display:block;margin-top:7px;font-size:8.5px;font-weight:500;letter-spacing:.2em;opacity:.7}
 .note{margin-top:26px;font-size:9px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
 
-#ar{position:fixed;inset:0;z-index:10;visibility:hidden}
-#ar.on{visibility:visible}
-#mindar-container{position:absolute;inset:0}
-.back{position:absolute;z-index:40;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
- border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.65);backdrop-filter:blur(8px)}
-#status{position:absolute;z-index:40;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;font-size:10px;letter-spacing:.28em;color:var(--gold2);text-transform:uppercase;pointer-events:none;text-shadow:0 1px 8px #000}
-#status.dim{color:var(--dim)}
+#ar{position:fixed;inset:0;z-index:10;display:none;background:#000}
+#ar.on{display:block}
+#mindar-container{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#mindar-container canvas{display:block}
 
-#overlayUI{position:absolute;inset:0;z-index:35;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
-#actions{display:none;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px;pointer-events:auto;max-width:420px}
-#actions.show{display:flex}
-.chip{padding:12px 14px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);background:rgba(6,5,3,.72);border:1px solid rgba(217,173,74,.5);backdrop-filter:blur(8px);text-decoration:none}
+.back{position:absolute;z-index:50;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+ border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.7);backdrop-filter:blur(8px)}
+
+#hud{position:absolute;z-index:45;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);text-align:center;pointer-events:none;padding:0 20px}
+#hud .msg{display:inline-block;padding:10px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+ background:rgba(6,5,3,.55);border:1px solid rgba(217,173,74,.35);backdrop-filter:blur(6px)}
+#hud .msg.dim{color:var(--dim)}
+#hud .msg.ok{color:#0a0805;background:linear-gradient(135deg,#f3d98a,#c9992f);border:0;font-weight:700}
+
+#foundPanel{position:absolute;z-index:46;left:0;right:0;bottom:0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);
+ background:linear-gradient(transparent,rgba(0,0,0,.85) 30%);display:none;flex-direction:column;align-items:center;gap:14px}
+#foundPanel.show{display:flex}
+.cardPreview{width:min(200px,46vw);aspect-ratio:55/90;background:#060504;border:1px solid rgba(217,173,74,.7);
+ clip-path:polygon(0 0,calc(100% - 12%) 0,100% 8%,100% 100%,0 100%);position:relative;box-shadow:0 12px 40px rgba(217,173,74,.25)}
+.cardPreview .inner{position:absolute;inset:6%;border:1px solid rgba(217,173,74,.35)}
+.cardPreview svg{position:absolute;left:50%;top:32%;width:58%;transform:translate(-50%,-50%)}
+.cardPreview .cn{position:absolute;left:0;right:0;top:62%;text-align:center;letter-spacing:.4em;padding-left:.4em;font-size:13px;font-weight:600;color:var(--gold2)}
+.cardPreview .cs{position:absolute;left:0;right:0;top:74%;text-align:center;letter-spacing:.22em;font-size:8px;color:var(--dim)}
+#actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:400px}
+.chip{padding:12px 14px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);background:rgba(6,5,3,.8);border:1px solid rgba(217,173,74,.5);backdrop-filter:blur(8px)}
 .chip.pri{background:linear-gradient(135deg,#f3d98a,#c9992f);color:#0a0805;border:0;font-weight:700}
 
-#setup{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:24px}
-#setup.show{display:flex}
-#setup .box{max-width:420px;border:1px solid rgba(217,173,74,.4);padding:28px 24px;background:#0a0907}
-#setup h2{font-size:12px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:14px}
-#setup p,#setup li{font-size:13px;line-height:1.55;color:#cbb98a;margin-bottom:10px}
-#setup ol{padding-left:18px;margin-bottom:16px}
-#setup code{font-size:11px;color:var(--gold2)}
-#setup .btn{margin-top:8px;width:100%}
+#errorBox{position:absolute;z-index:55;left:16px;right:16px;top:50%;transform:translateY(-50%);display:none;padding:22px;border:1px solid rgba(217,173,74,.4);background:#0a0907;text-align:center}
+#errorBox.show{display:block}
+#errorBox h3{font-size:11px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:12px}
+#errorBox p{font-size:13px;line-height:1.5;color:#cbb98a;margin-bottom:8px}
+#errorBox code{font-size:11px;color:var(--gold2);word-break:break-all}
 </style>
 </head>
 <body>
@@ -61,7 +71,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <svg class="mark" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="12"/><circle class="r2" cx="50" cy="50" r="26"/><circle class="r3" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="3" style="fill:#f3d98a;stroke:none"/></svg>
   <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Choose how to connect</div>
   <div class="choice">
-    <button class="btn sec" id="bSave">Save contact<small>Opens contacts on your phone</small></button>
+    <button class="btn sec" id="bSave">Save contact<small>Add to your phone contacts</small></button>
     <button class="btn pri" id="bAR">Enter AR experience<small>Requires the physical Arush card</small></button>
   </div>
   <div class="note">Camera stays on your device. Nothing is recorded.</div>
@@ -70,163 +80,198 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <div id="ar">
   <div id="mindar-container"></div>
   <button class="back" id="bBack">← Exit</button>
-  <div id="status" class="dim">Point camera at the front of the Arush card</div>
-  <div id="overlayUI">
+  <div id="hud"><span class="msg dim" id="status">Starting camera…</span></div>
+  <div id="foundPanel">
+    <div class="cardPreview">
+      <div class="inner"></div>
+      <svg viewBox="0 0 100 100">
+        <g stroke="#d9ad4a" fill="none" stroke-width="1">
+          <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" opacity=".75"/>
+          <line x1="50" y1="8" x2="50" y2="92" opacity=".35"/><line x1="14" y1="29" x2="86" y2="71" opacity=".35"/><line x1="86" y1="29" x2="14" y2="71" opacity=".35"/>
+          <circle cx="50" cy="50" r="12" opacity=".4"/><circle cx="50" cy="50" r="24" opacity=".2"/>
+        </g>
+        <g fill="#f3d98a"><circle cx="50" cy="8" r="3"/><circle cx="86" cy="29" r="3"/><circle cx="86" cy="71" r="3"/><circle cx="50" cy="92" r="3"/><circle cx="14" cy="71" r="3"/><circle cx="14" cy="29" r="3"/><circle cx="50" cy="50" r="5"/></g>
+      </svg>
+      <div class="cn">ARUSH</div>
+      <div class="cs">ARUSH INDUSTRIES</div>
+    </div>
     <div id="actions">
       <button class="chip pri" id="aSave">Save contact</button>
-      <a class="chip" id="aWeb" href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
-      <a class="chip" id="aLi" href="https://www.linkedin.com/in/manchana-arush-800098146" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="chip" id="aTel" href="tel:+94713917040">Call</a>
-      <a class="chip" id="aMail" href="mailto:info@arush.lk">Email</a>
+      <a class="chip" href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
+      <a class="chip" href="https://www.materialinsider.com" target="_blank" rel="noopener">Materials Insider</a>
+      <a class="chip" href="https://www.arushindustries.lk" target="_blank" rel="noopener">Arush Industries</a>
+      <a class="chip" href="https://www.linkedin.com/in/manchana-arush-800098146" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="chip" href="tel:+94713917040">Call</a>
+      <a class="chip" href="mailto:info@arush.lk">Email</a>
     </div>
   </div>
-</div>
-
-<div id="setup">
-  <div class="box">
-    <h2>One-time setup required</h2>
-    <p>True card recognition needs a compiled target file from your card design.</p>
-    <ol>
-      <li>Open <code>https://hiukim.github.io/mind-ar-js-doc/tools/compile/</code></li>
-      <li>Upload <code>card-front-target.png</code> (provided)</li>
-      <li>Click compile and download <code>targets.mind</code></li>
-      <li>Upload <code>targets.mind</code> to the same folder as this page on arush.lk</li>
-      <li>Reload this page</li>
-    </ol>
-    <p>Until then, AR cannot lock to your printed card only.</p>
-    <button class="btn pri" id="bSetupClose">Close</button>
+  <div id="errorBox">
+    <h3>Cannot start AR</h3>
+    <p id="errMsg">Unknown error</p>
+    <p style="margin-top:12px"><code id="errDetail"></code></p>
   </div>
 </div>
 
 <script>
 const CFG = {
-  name: "Arush",
-  title: "Managing Director",
-  company: "Arush Industries",
-  vcfUrl: "Arush.vcf",
-  website: "https://arush.lk",
-  linkedin: "https://www.linkedin.com/in/manchana-arush-800098146",
-  phone: "+94713917040",
-  email: "info@arush.lk",
   targetSrc: "targets.mind"
 };
 
+const VCARD = `BEGIN:VCARD
+VERSION:3.0
+N:;Arush;;;
+FN:Arush
+TITLE:Managing Director
+ORG:Arush Industries
+TEL;TYPE=CELL:+94713917040
+EMAIL:info@arush.lk
+URL:https://arush.lk
+URL:https://www.materialinsider.com
+URL:https://www.arushindustries.lk
+URL:https://www.linkedin.com/in/manchana-arush-800098146
+ADR:;;;;;;Sri Lanka
+NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.
+END:VCARD`;
+
 const $ = s => document.querySelector(s);
+const statusEl = $("#status");
+function setStatus(text, mode){
+  statusEl.textContent = text;
+  statusEl.className = "msg" + (mode === "ok" ? " ok" : mode === "dim" ? " dim" : "");
+}
 
 function saveContact(){
-  // Hosted .vcf is the most reliable way to open the system contacts UI
-  const url = CFG.vcfUrl + (CFG.vcfUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-  // Prefer navigation so iOS/Android offer Add Contact
-  window.location.href = url;
+  // Opens native Add Contact screen (Save tap only — no file download)
+  location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
 }
 $("#bSave").onclick = saveContact;
 $("#aSave").onclick = saveContact;
 
-let mindar = null, running = false, found = false;
+let mindarThree = null;
+let running = false;
+let raf = 0;
 
-async function targetExists(){
+async function checkTarget(){
   try{
-    const r = await fetch(CFG.targetSrc, {method:"HEAD", cache:"no-store"});
-    return r.ok;
+    const r = await fetch(CFG.targetSrc + "?t=" + Date.now(), {method:"GET", cache:"no-store"});
+    if(!r.ok) return {ok:false, detail:"HTTP " + r.status + " for " + CFG.targetSrc};
+    const buf = await r.arrayBuffer();
+    if(buf.byteLength < 1000) return {ok:false, detail:"targets.mind is empty or invalid (" + buf.byteLength + " bytes)"};
+    return {ok:true, detail:buf.byteLength + " bytes"};
   }catch(e){
-    try{
-      const r2 = await fetch(CFG.targetSrc, {method:"GET", cache:"no-store"});
-      return r2.ok;
-    }catch(e2){ return false; }
+    return {ok:false, detail:String(e.message || e)};
   }
 }
 
 $("#bAR").onclick = async () => {
-  const ok = await targetExists();
-  if(!ok){
-    $("#setup").classList.add("show");
+  $("#errorBox").classList.remove("show");
+  $("#foundPanel").classList.remove("show");
+  setStatus("Checking target file…", "dim");
+
+  const check = await checkTarget();
+  if(!check.ok){
+    $("#menu").classList.add("hide");
+    $("#ar").classList.add("on");
+    $("#errorBox").classList.add("show");
+    $("#errMsg").textContent = "targets.mind not found or not readable on the server.";
+    $("#errDetail").textContent = check.detail + " — Upload targets.mind next to this HTML (same folder).";
     return;
   }
+
+  if(!window.MINDAR || !window.MINDAR.IMAGE || !window.MINDAR.IMAGE.MindARThree){
+    $("#menu").classList.add("hide");
+    $("#ar").classList.add("on");
+    $("#errorBox").classList.add("show");
+    $("#errMsg").textContent = "MindAR library failed to load. Check internet / CDN.";
+    $("#errDetail").textContent = "window.MINDAR.IMAGE.MindARThree missing";
+    return;
+  }
+
   $("#menu").classList.add("hide");
   $("#ar").classList.add("on");
-  $("#status").textContent = "Point camera at the front of the Arush card";
-  $("#status").classList.add("dim");
-  $("#actions").classList.remove("show");
-  found = false;
-  await startMindAR();
+  setStatus("Starting camera…", "dim");
+  await startAR();
 };
 
-$("#bSetupClose").onclick = () => $("#setup").classList.remove("show");
-
-async function startMindAR(){
+async function startAR(){
   if(running) return;
   running = true;
   const container = $("#mindar-container");
   container.innerHTML = "";
 
-  // MindAR Image Three.js controller
-  const { MindARThree } = window.MINDAR.IMAGE;
-  mindar = new MindARThree({
-    container,
-    imageTargetSrc: CFG.targetSrc,
-    filterMinCF: 0.0001,
-    filterBeta: 0.001,
-    uiLoading: "no",
-    uiScanning: "no",
-    uiError: "no"
-  });
-
-  const { renderer, scene, camera } = mindar;
-  const anchor = mindar.addAnchor(0);
-
-  // Simple gold plane + text-like marker when card is found
-  const geo = new THREE.PlaneGeometry(1, 1.4);
-  const mat = new THREE.MeshBasicMaterial({
-    color: 0xd9ad4a,
-    transparent: true,
-    opacity: 0.18,
-    side: THREE.DoubleSide
-  });
-  const plane = new THREE.Mesh(geo, mat);
-  anchor.group.add(plane);
-
-  // ring
-  const ringGeo = new THREE.RingGeometry(0.35, 0.38, 48);
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xf3d98a, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
-  const ring = new THREE.Mesh(ringGeo, ringMat);
-  ring.position.z = 0.02;
-  anchor.group.add(ring);
-
-  anchor.onTargetFound = () => {
-    found = true;
-    $("#status").textContent = "Card detected · Arush";
-    $("#status").classList.remove("dim");
-    $("#actions").classList.add("show");
-  };
-  anchor.onTargetLost = () => {
-    found = false;
-    $("#status").textContent = "Point camera at the front of the Arush card";
-    $("#status").classList.add("dim");
-    $("#actions").classList.remove("show");
-  };
-
   try{
-    await mindar.start();
-    renderer.setAnimationLoop(() => renderer.render(scene, camera));
+    const THREE = window.MINDAR.IMAGE.THREE || window.THREE;
+    mindarThree = new window.MINDAR.IMAGE.MindARThree({
+      container,
+      imageTargetSrc: CFG.targetSrc + "?t=" + Date.now(),
+      filterMinCF: 0.0001,
+      filterBeta: 0.001,
+      uiLoading: "no",
+      uiScanning: "no",
+      uiError: "no"
+    });
+
+    const { renderer, scene, camera } = mindarThree;
+    const anchor = mindarThree.addAnchor(0);
+
+    // Visible gold frame locked to the physical card
+    if(THREE){
+      const group = anchor.group;
+      const border = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1.55),
+        new THREE.MeshBasicMaterial({ color: 0xd9ad4a, transparent: true, opacity: 0.12, side: THREE.DoubleSide })
+      );
+      group.add(border);
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.28, 0.32, 64),
+        new THREE.MeshBasicMaterial({ color: 0xf3d98a, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+      );
+      ring.position.z = 0.01;
+      group.add(ring);
+    }
+
+    anchor.onTargetFound = () => {
+      setStatus("Card detected · Arush", "ok");
+      $("#foundPanel").classList.add("show");
+    };
+    anchor.onTargetLost = () => {
+      setStatus("Point camera at the front of the Arush card", "dim");
+      $("#foundPanel").classList.remove("show");
+    };
+
+    await mindarThree.start();
+    setStatus("Point camera at the front of the Arush card", "dim");
+
+    const render = () => {
+      if(!running || !mindarThree) return;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(render);
+    };
+    render();
   }catch(err){
     console.error(err);
-    $("#status").textContent = "Camera permission needed";
     running = false;
+    $("#errorBox").classList.add("show");
+    $("#errMsg").textContent = "Could not start camera / AR.";
+    $("#errDetail").textContent = String(err && err.message ? err.message : err);
+    setStatus("AR failed", "dim");
   }
 }
 
-async function stopMindAR(){
-  running = false; found = false;
-  try{ if(mindar) await mindar.stop(); }catch(e){}
-  mindar = null;
+async function stopAR(){
+  running = false;
+  if(raf) cancelAnimationFrame(raf);
+  try{ if(mindarThree) await mindarThree.stop(); }catch(e){}
+  mindarThree = null;
   $("#mindar-container").innerHTML = "";
+  $("#foundPanel").classList.remove("show");
+  $("#errorBox").classList.remove("show");
 }
 
 $("#bBack").onclick = async () => {
-  await stopMindAR();
+  await stopAR();
   $("#ar").classList.remove("on");
   $("#menu").classList.remove("hide");
-  $("#actions").classList.remove("show");
 };
 </script>
 </body>

@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Articles - MATERIALS insider</title>
+<meta name="description" content="Browse materials science articles on new research, emerging technologies and engineering failures, from semiconductors to superconductors. New articles weekly.">
+<link rel="canonical" href="https://www.materialinsider.com/articles.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MATERIALS insider">
+<meta property="og:title" content="Articles - MATERIALS insider">
+<meta property="og:description" content="Explore weekly materials science articles on new research, emerging technologies and lessons from engineering failures.">
+<meta property="og:url" content="https://www.materialinsider.com/articles.html">
+<meta property="og:image" content="https://www.materialinsider.com/images/articles.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Articles - MATERIALS insider">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Articles - MATERIALS insider">
+<meta name="twitter:description" content="Explore weekly materials science articles on new research, emerging technologies and lessons from engineering failures.">
+<meta name="twitter:image" content="https://www.materialinsider.com/images/articles.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Articles - MATERIALS insider",
+  "url": "https://www.materialinsider.com/articles.html",
+  "description": "Browse materials science articles on new research, emerging technologies and engineering failures, from semiconductors to superconductors. New articles weekly.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MATERIALS insider",
+    "url": "https://www.materialinsider.com/"
+  }
+}
+</script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="https://www.materialinsider.com/images/logo2.jpeg" type="image/png">
+
+
+    <style>
+/* List View styles */
+#articles-grid.list-view {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1rem;
+}
+#articles-grid.list-view .article-card {
+  display: block;
+  border-radius: 1rem;
+  transform: none !important;
+}
+#articles-grid.list-view .article-card:hover {
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
+}
+#articles-grid.list-view .article-image,
+#articles-grid.list-view img {
+  display: none !important;
+}
+
+/* Never show a card that is marked hidden */
+#articles-grid .article-card.hidden {
+  display: none !important;
+}
+#articles-grid.list-view .article-card > div {
+  padding: 1.1rem 1.25rem;
+}
+#articles-grid.list-view .article-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+#articles-grid.list-view .article-desc {
+  margin-bottom: 0.75rem;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Active button states */
+.category-btn.active {
+  background-color: #4f46e5 !important;
+  color: white !important;
+}
+.view-btn.active,
+.view-btn-bottom.active {
+  background-color: #4f46e5 !important;
+  color: white !important;
+}
+.article-card {
+  transition: all 0.3s ease;
+}
+.article-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Mobile improvements */
+@media (max-width: 640px) {
+  #category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    gap: 0.5rem;
+  }
+  #category-tabs .category-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  #articles-grid.list-view .article-card > div {
+    padding: 1rem;
+  }
+}
+    </style>
+</head>
+
+<body class="bg-black font-sans text-gray-100 transition-colors">
+
+    <!-- Navigation -->
+    <nav class="bg-black shadow-md sticky top-0 z-40 transition-colors">
+        <div class="max-w-9xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                <!-- Clickable Logo -->
+                <a href="https://www.materialinsider.com" 
+                   class="flex items-center space-x-3 hover:opacity-40 transition no-underline">
+                    <i class="fa-solid fa-atom text-3xl text-indigo-600"></i>
+                    <h1 class="text-3xl font-bold text-gray-800 dark:text-white">MATERIALS insider</h1>
+                </a>
+		</div>
+
+                <!-- Desktop Menu -->
+		<div class="hidden md:flex space-x-12 text-white">
+                 <ul>
+                    <li><a href="https://www.materialinsider.com" class="hover:text-indigo-600 font-medium">Home</a></li>                     
+                </ul>
+                <ul><a href="story.html" class="hover:text-indigo-600 font-medium">Story</a></ul>
+                <ul><a href="events.html" class="hover:text-indigo-600 font-medium">Events</a></ul>
+                <ul><a href="resources.html" class="hover:text-indigo-600 font-medium">Resources</a></ul>
+                <ul><a href="disclaimer.html" class="hover:text-indigo-600 font-medium">Disclaimer</a></ul>
+                <ul><a href="articles.html" class="hover:text-indigo-600 font-medium">Articles</a></ul>
+                <ul><a href="about-us.html" class="hover:text-indigo-600 font-medium">About Us</a></ul>
+                <ul><a href="privacy-policy.html" class="hover:text-indigo-600 font-medium">Privacy Policy</a></ul>
+                <ul>
+                    <li><a href="contacts.html" class="hover:text-indigo-600 font-medium">Contacts</a></li>
+                </ul>
+            </div>
+
+            <!-- Subscribe Button (Desktop) -->
+            <div class="hidden md:block">
+                <button onclick="alert('Newsletter signup coming soon!')" 
+                        class="bg-indigo-600 hover:bg-red-800 text-white hover:text-black px-5 py-2 rounded-lg text-sm font-medium">
+                    SUBSCRIBE
+                </button>
+            </div>
+	    
+            <!-- Hamburger Button (Mobile) -->
+            <button id="hamburger"
+                    class="md:hidden text-3xl text-gray-400 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-6 pt-6 border-t border--gray-200">
+            <div class="flex flex-col space-y-5 text-white">
+                <ul>
+                    <li><a href="https://www.materialinsider.com" class="hover:text-indigo-600 font-medium">Home</a></li>                     
+                </ul>
+                <ul><a href="story.html" class="hover:text-indigo-600 font-medium">Story</a></ul>
+                <ul><a href="events.html" class="hover:text-indigo-600 font-medium">Events</a></ul>
+                <ul><a href="resources.html" class="hover:text-indigo-600 font-medium">Resources</a></ul>
+                <ul><a href="disclaimer.html" class="hover:text-indigo-600 font-medium">Disclaimer</a></ul>
+                <ul><a href="articles.html" class="hover:text-indigo-600 font-medium">Articles</a></ul>
+                <ul><a href="about-us.html" class="hover:text-indigo-600 font-medium">About Us</a></ul>
+                <ul><a href="privacy-policy.html" class="hover:text-indigo-600 font-medium">Privacy Policy</a></ul>
+                <ul>
+                    <li><a href="contacts.html" class="hover:text-indigo-600 font-medium">Contacts</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+    <!-- Page Header -->
+    <header class="bg-gray-800 py-10 border-b">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold text-white mb-8">Materials Science Articles</h1>
+            <p class="text-xl text-gray-300 max-w-5xl mx-auto">
+                Explore materials science in plain language, from the atomic structure of a crystal to the technologies built from it: new research, emerging technologies and lessons from engineering failures.
+            </p>
+        </div>
+    </header>
+
+
+<!-- ========== SEARCH BAR ========== -->
+<div class="max-w-2xl mx-auto mb-10 mt-10 px-4">
+  <form action="search.html" method="get" class="relative">
+    <input type="search" name="q" placeholder="Search materials science articles..." required
+           class="w-full px-6 py-4 pr-32 rounded-2xl bg-gray-900 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition text-lg">
+    <button type="submit"
+            class="absolute right-2 top-1/2 -translate-y-1/2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 rounded-xl font-medium transition flex items-center justify-center gap-2">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search
+    </button>
+  </form>
+</div>
+
+<!-- ========== CATEGORY TABS ========== -->
+<div class="max-w-7xl mx-auto px-6 mb-8">
+  <!-- Desktop / tablet tabs -->
+  <div id="category-tabs" class="hidden sm:flex flex-wrap justify-center gap-3">
+    <button data-category="all" class="category-btn active px-5 py-2.5 rounded-full text-sm font-medium transition bg-indigo-600 text-white">
+      All <span class="cat-count opacity-80">(0)</span>
+    </button>
+    <button data-category="Technology" class="category-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+      Technology <span class="cat-count opacity-80">(0)</span>
+    </button>
+    <button data-category="Failures" class="category-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+      Failures <span class="cat-count opacity-80">(0)</span>
+    </button>
+    <button data-category="Properties" class="category-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+      Properties <span class="cat-count opacity-80">(0)</span>
+    </button>
+    <button data-category="Research" class="category-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+      Research <span class="cat-count opacity-80">(0)</span>
+    </button>
+    <button data-category="Facts" class="category-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+      Facts <span class="cat-count opacity-80">(0)</span>
+    </button>
+  </div>
+  <!-- Mobile dropdown -->
+  <div class="sm:hidden">
+    <label for="category-select" class="block text-sm text-gray-400 mb-2">Filter by category</label>
+    <select id="category-select" class="w-full px-4 py-3 rounded-xl bg-gray-900 border border-gray-700 text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30">
+      <option value="all">All Categories (0)</option>
+      <option value="Technology">Technology (0)</option>
+      <option value="Failures">Failures (0)</option>
+      <option value="Properties">Properties (0)</option>
+      <option value="Research">Research (0)</option>
+      <option value="Facts">Facts (0)</option>
+    </select>
+  </div>
+</div>
+
+<!-- ========== SORT + VIEW TOGGLE (TOP) ========== -->
+<div class="max-w-7xl mx-auto px-6 mb-6 flex flex-wrap items-center justify-end gap-3">
+  <!-- Sort by date -->
+  <div class="flex items-center gap-2">
+    <label for="sort-select" class="text-sm text-gray-400 hidden sm:inline">Sort:</label>
+    <select id="sort-select" class="px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-700 text-white text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+  </div>
+  <!-- Grid / List -->
+  <div class="inline-flex rounded-xl overflow-hidden border border-gray-700">
+    <button id="grid-view-btn" class="view-btn active px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium flex items-center gap-2">
+      <i class="fa-solid fa-grip"></i> Grid
+    </button>
+    <button id="list-view-btn" class="view-btn px-4 py-2.5 bg-gray-800 text-gray-300 text-sm font-medium flex items-center gap-2 hover:bg-gray-700">
+      <i class="fa-solid fa-list"></i> List
+    </button>
+  </div>
+</div>
+
+
+    <!-- Articles Grid -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+    <div id="articles-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-12-24">
+                <img src="gif/spin-ice-magnetic-monopoles.gif" 
+                     alt="spin-ice-magnetic-monopoles" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>December 24, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Spin Ice: How Geometry Creates Magnetic Monopoles Inside a Crystal
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Inside materials like Dy₂Ti₂O₇, the tetrahedral lattice forces atomic spins into an ice rule that creates free magnetic monopoles. See how geometry alone produces these quasiparticles and the experiments that confirmed them.
+                    </p>
+                    <a href="https://materialinsider.com/articles/261224-spin-ice-magnetic-monopoles.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-12-23">
+                <img src="gif/phone-battery-fast-charging.gif" 
+                     alt="phone-battery-fast-charging" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>December 23, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Why Your Phone Battery Will One Day Charge in Seconds
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       The atomic bottlenecks that currently stop ultra-fast charging — intercalation kinetics, solid electrolytes, and lithium plating — and the new materials that are clearing the path.
+                    </p>
+                    <a href="articles/261223-phone-battery-fast-charging.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-11-29">
+                <img src="gif/material-that-learns.gif" 
+                     alt="material-that-learns" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>November 29, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        The Material That Learns: How AI Is Predicting New Compounds
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       How AI tools such as GNoME and SCIGEN predict new crystals, what laboratories have made so far, and where the claims need caution.
+                    </p>
+                    <a href="articles/261129-the-material-that-learns-ai-new-compounds.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Failures" data-date="2026-11-15">
+                <img src="gif/hydrogen-embrittlement.gif" 
+                     alt="hydrogen-embrittlement" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>November 15, 2026</span>
+                        <span class="bg-red-700 text-gray-300 px-3 py-1 rounded-full">Failures</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Hydrogen Embrittlement in High-Strength Steels: Why Advanced Steels Fail in Hydrogen
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Even a few ppm of hydrogen can cause delayed brittle fracture in high-strength steels. See how hydrogen enters, gets trapped at defects, triggers HEDE and HELP failure, and how trap engineering prevents it.
+                    </p>
+                    <a href="articles/261115-hydrogen-embrittlement-high-strength-steels.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Failures" data-date="2026-11-08">
+                <img src="gif/liberty-ships.gif" 
+                     alt="liberty-ships" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>November 08, 2026</span>
+                        <span class="bg-red-700 text-gray-300 px-3 py-1 rounded-full">Failures</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Liberty Ships: The Brittle Fracture Crisis That Changed Steel Forever
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       During WWII hundreds of Liberty Ships cracked or broke completely in half in calm cold water. Discover how low-toughness steel, high DBTT, caused the crisis — and how it created modern fracture mechanics.
+                    </p>
+                    <a href="articles/261108-liberty-ships-the-brittle-fracture.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Technology" data-date="2026-11-01">
+                <img src="gif/graphene-and-2d-materials.gif" 
+                     alt="graphene-and-2d-materials" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>November 01, 2026</span>
+                        <span class="bg-green-500 text-indigo-900 px-3 py-1 rounded-full">Technology</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Graphene and 2D Materials: Ultra-Fast Aluminium-Ion Batteries and Electrically Switchable Magnetism
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       How graphene enables ultra-fast charging Al-ion cells and voltage-controlled magnetism in multilayer stacks. Atomic-level insights into intercalation, layer sliding, and practical advances for batteries and spintronics.
+                    </p>
+                    <a href="articles/261101-graphene-and-2d-materials.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Technology" data-date="2026-10-25">
+                <img src="gif/wide-bandgap-semiconductors.gif" 
+                     alt="wide-bandgap-semiconductors" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>October 25, 2026</span>
+                        <span class="bg-green-500 text-indigo-900 px-3 py-1 rounded-full">Technology</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Silicon Carbide and Gallium Nitride: The Materials Powering the Next Generation of Electric Vehicles and Fast Chargers
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Silicon carbide (SiC) and gallium nitride (GaN) are wide-bandgap semiconductors reshaping electric vehicles, fast chargers and power electronics. See what happens inside the crystal and where they are used.
+                    </p>
+                    <a href="articles/261025-wide-bandgap-semiconductors.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Technology" data-date="2026-10-18">
+                <img src="gif/cold-gas-thrusters.gif" 
+                     alt="cold-gas-thrusters" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>October 18, 2026</span>
+                        <span class="bg-green-500 text-indigo-900 px-3 py-1 rounded-full">Technology</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Cold Gas Thrusters: How Tesla’s Roadster Uses Compressed Air Instead of Fire
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Cold gas thrusters use compressed inert gas to create thrust without combustion. See how Tesla demonstrated this technology on the next-generation Roadster and what happens at the molecular level.
+                    </p>
+                    <a href="articles/261018-cold-gas-thrusters.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Technology" data-date="2026-10-11">
+                <img src="gif/ccd-chip.gif" 
+                     alt="ccd-chip" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>October 11, 2026</span>
+                        <span class="bg-green-500 text-indigo-900 px-3 py-1 rounded-full">Technology</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        CCD Chips: Silicons That Turned Photons into Perfect Digital Eyes
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       CCD chips convert photons into electrons via the photoelectric effect in silicon, powering digital cameras, space telescopes, and X-ray detectors with near-perfect quantum efficiency and ultra-low noise.
+
+                    </p>
+                    <a href="articles/261011-ccd-chips.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-09-30">
+                <img src="gif/magnetism-for-recording-devices.gif" 
+                     alt="magnetism-for-recording-devices" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>September 30, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Magnetism for Recording Devices
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Magnetism in ferromagnetic materials is the hidden physics that lets hard disks & magnetic tapes store digital data for without power. Data storage is not an electronic process but a property of the materials.
+
+                    </p>
+                    <a href="articles/260930-magnetism-for-recording-devices.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-09-13">
+                <img src="gif/thermochromic-materials.jpeg" 
+                     alt="thermochromic-materials" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>September 13, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Thermochromic Materials: How Temperature Make changes in Colors
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Thermochromic materials are temperature-responsive materials offering reversible thermochromism. Technologies including leuco dye thermochromism, VO₂ thermochromic smart windows, and microencapsulated thermochromic pigments enable innovative color-changing applications and energy-efficient passive solar regulation.
+                    </p>
+                    <a href="articles/260913-thermochromic-materials.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Failures" data-date="2026-09-06">
+                <img src="gif/tacoma-bridge-collapse.jpeg" 
+                     alt="challenger-disaster" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>September 06, 2026</span>
+                        <span class="bg-red-700 text-gray-300 px-3 py-1 rounded-full">Failures</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Tacoma Narrows Bridge Collapse (1940)
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       The Tacoma Narrows Bridge Collapse of 1940 remains one of the most important engineering failures in history and a classic materials science case study which was caused by aeroelastic flutter rather than simple resonance.
+                    </p>
+                    <a href="articles/260906-tacoma-bridge-collapse.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Failures" data-date="2026-08-27">
+                <img src="gif/challenger-disaster.gif" 
+                     alt="challenger-disaster" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>August 27, 2026</span>
+                        <span class="bg-red-700 text-gray-300 px-3 py-1 rounded-full">Failures</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Space Shuttle Challenger Disaster (1986)
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       The Space Shuttle Challenger disaster was <strong>NOT</strong> caused by a rocket engine failure or software malfunction. The root cause was the loss of sealing performance in rubber O-rings located within the Solid Rocket Booster.
+                    </p>
+                    <a href="articles/260827-challenger-disaster.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-08-26">
+                <img src="gif/microplastic-problem.gif" 
+                     alt="microplastic-problem?" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>August 26, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 text-justify article-title">
+                        Why Microplastics Are Becoming a Materials Science Problem
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 article-desc">
+                       Microplastics are no longer just an environmental issue. Learn how polymer degradation, material failure mechanisms, and sustainable design are turning microplastics into one of the biggest challenges in modern materials science.
+                    </p>
+                    <a href="articles/260826-microplastic-problem.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Technology" data-date="2026-08-23">
+                <img src="gif/materials-powering-the-ai.gif" 
+                     alt="materials-powering-the-ai?" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>August 23, 2026</span>
+                        <span class="bg-green-500 text-indigo-900 px-3 py-1 rounded-full">Technology</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        The Hidden Materials Powering the AI Revolution
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       AI is booming, but few people understand the materials behind it. Every ChatGPT, GROK query, every image generation, every self-driving decision runs on physical chips built from carefully engineered atoms. The real race isn’t just algorithms.
+                    </p>
+                    <a href="articles/260823-materials-powering-the-ai.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Research" data-date="2026-08-09">
+                <img src="gif/solar-power-with-perovskites.gif" 
+                     alt="solar-power-with-perovskites" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>August 09, 2026</span>
+                        <span class="bg-yellow-100 text-gray-700 px-3 py-1 rounded-full">Research</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Atomic Magic: How 20-Something Scientists Are Hacking Solar Power with Perovskites
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Picture this: a super-thin, bendy film that sucks up sunlight like a sponge and pumps out electricity almost as well as those heavy, expensive silicon panels—but costs way less and can stick on your backpack, car, or even windows.
+                    </p>
+                    <a href="articles/260809-solar-power-with-perovskites.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-07-27">
+                <img src="gif/invisible-cloak.jpeg" 
+                     alt="invisible-cloak" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>July 27, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Impossible Engineering for Stealth and Cloaking : Metamaterials
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Imagine slipping on a jacket that bends light around you so perfectly that you vanish from sight. Theese crazy properties come from structure, not chemistry. This isn’t just lab magic. Metamaterials are already showing up in serious tech.
+                    </p>
+                    <a href="articles/260727-invisible-cloak.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-07-19">
+                <img src="gif/sri-lankan-graphite.gif" 
+                     alt="sri-lankan-graphite" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>July 19, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Sri Lanka's Vein Graphite - Supercharging the Global EV Battery Revolution
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Sri Lanka's world-unique high-purity vein graphite is becoming a critical material for lithium-ion battery anodes
+                    </p>
+                    <a href="articles/260719-sri-lankan-graphite.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-07-13">
+                <img src="gif/shape-memory-alloy.gif" 
+                     alt="shape-memory-alloy" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>July 13, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        The Shape Memory Alloy: The Magic Metal That Remembers Its Shape
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Imagine bending a thin metal wire into any shape you want — a zigzag, a loop, or even crumpling it — and then simply dipping it in hot water or warming it gently. Within seconds, it snaps back perfectly to its original straight form, as if it has a built-in memory.
+                    </p>
+                    <a href="articles/260713-shape-memory-alloy.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Research" data-date="2026-07-12">
+                <img src="gif/fermi-sea.gif" 
+                     alt="fermi-sea" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>July 12, 2026</span>
+                        <span class="bg-yellow-100 text-gray-700 px-3 py-1 rounded-full">Research</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Fermi Seas at the Atomic Scale: A Strange New Quantum State
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Researchers have created an entirely new type of quantum matter called a <strong>fractional Fermi sea</strong> using ultracold cesium atoms confined to one dimension in June 2026.
+                    </p>
+                    <a href="articles/260712-fermi-sea.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article  -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Facts" data-date="2026-07-11">
+                <img src="gif/atomic-bonds.gif" 
+                     alt="atomic-bonds" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>July 11, 2026</span>
+                        <span class="bg-red-100 text-green-700 px-3 py-1 rounded-full">Facts</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        The Illusion of Touch at the Atomic Scale: Interatomic Distances and Forces in Materials Science
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       Solids feel rigid and surfaces appear to make contact, yet atoms never truly touch in the classical sense. Instead, what we perceive as touch arises from the balance of attractive and repulsive forces between electron clouds.
+                    </p>
+                    <a href="articles/260711-atomic-bonds.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article 1 -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Research" data-date="2026-06-29">
+                <img src="gif/superconductor.gif" 
+                     alt="Superconductors.gif?" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>June 29, 2026</span>
+	    		<span class="bg-yellow-100 text-gray-700 px-3 py-1 rounded-full">Research</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Superconductors: China’s Record-Breaking Superconducting Magnet with Unlimited Clean Energy
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-3 mb-6 text-justify article-desc">
+			On June 27, 2026, scientists and engineers in Hefei, Anhui Province, announced a historic milestone: the completion and successful testing of the <strong>world’s largest superconducting magnet</strong> ever built for a fusion reactor.
+                    </p>
+                    <a href="articles/260629-supercondutor.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article 2 -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Research" data-date="2026-06-10">
+                <img src="gif/self-healing-materials.gif" 
+                     alt="Self-Healing Materials-grid" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>June 10, 2026</span>
+                        <span class="bg-yellow-100 text-gray-700 px-3 py-1 rounded-full">Research</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Self-Healing Materials : The Future of Sustainable & Self Sustainable Materials
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-4 mb-6 text-justify article-desc">
+                       A cracked smartphone screen that repairs itself overnight, or a bridge that can automatically fix tiny fractures before they become dangerous. This is not science fiction—these are examples of self-healing materials.
+                    </p>
+                    <a href="articles/260611-self-healing-materials.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article 3 -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Research" data-date="2026-06-15">
+                <img src="gif/diamond-battery.gif" 
+                     alt="Diamond Batteries-grid" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>June 15, 2026</span>
+                        <span class="bg-yellow-100 text-gray-700 px-3 py-1 rounded-full">Research</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Next-Gen Self-Sustain Electrical Batteries
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-3 mb-6 text-justify article-desc">
+                        Use synthetic diamond to convert the beta decay of radioactive carbon-14 (¹⁴C) into a steady trickle of electricity
+                    </p>
+                    <a href="articles/260615-diamond-batteries.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+<!-- Article 4 -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-06-22">
+                <img src="gif/non-newtonian-fluid.gif" 
+                     alt="non-newtonian-fluid.gif?" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>June 22, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Non-Newtonian Fluid : A substance that does not follow Isaac Newton’s laws
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-3 mb-6 text-justify article-desc">
+                        Most of us think of fluids like water or air as predictable: they flow easily, and their "thickness" (viscosity) stays constant no matter how fast you stir them. These are Newtonian fluids, but many real-world some substances break these rules.
+                    </p>
+                    <a href="articles/260622-non-newtonian-fluid.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+
+ <!-- Article 5 -->
+            <div class="article-card bg-gray-800 rounded-3xl overflow-hidden shadow-sm" data-category="Properties" data-date="2026-06-29">
+                <img src="gif/rheopetic-fluids.gif" 
+                     alt="rheopetic-fluids" 
+                     class="w-full h-52 object-cover article-image" loading="lazy">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-gray-300 mb-3">
+                        <span>June 29, 2026</span>
+                        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">Properties</span>
+                    </div>
+                    <h3 class="font-bold text-xl leading-tight mb-3 article-title">
+                        Rheopectic Fluids: Time-Dependent Thickening Under Stress
+                    </h3>
+                    <p class="text-gray-400 text-sm line-clamp-3 mb-6 text-justify article-desc">
+			These rare materials gradually increase in viscosity (become thicker) the longer they experience sustained shear stress. Unlike instantaneous shear-thickening (dilatant) behavior, rheopecty requires prolonged agitation: the more you stir or shake (within limits), the more resistant to flow the fluid becomes.
+                    </p>
+                    <a href="articles/260629-rheopetic-fluids.html" 
+                       class="text-indigo-500 hover:text-red-900 font-medium inline-flex items-center gap-2">
+                        Read Full Article →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Load More Button -->
+  <div class="flex justify-center mt-12">
+    <button id="load-more-btn"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3.5 rounded-xl transition flex items-center gap-2">
+      <i class="fa-solid fa-plus"></i>
+      Load More Articles
+    </button>
+  </div>
+
+<!-- ========== VIEW TOGGLE (BOTTOM) ========== -->
+<div class="max-w-7xl mx-auto px-6 mb-16 flex justify-end">
+  <div class="inline-flex rounded-xl overflow-hidden border border-gray-700">
+    <button class="view-btn-bottom grid-view-btn px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium flex items-center gap-2">
+      <i class="fa-solid fa-grip"></i> Grid
+    </button>
+    <button class="view-btn-bottom list-view-btn px-4 py-2.5 bg-gray-800 text-gray-300 text-sm font-medium flex items-center gap-2 hover:bg-gray-700">
+      <i class="fa-solid fa-list"></i> List
+    </button>
+  </div>
+</div>
+</section>
+
+    <!-- Call to Action -->
+    <div class="bg-gray-800 text-white py-6">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="text-3xl font-bold mb-4">Never Miss a New Article</h2>
+            <p class="mb-8">Get weekly materials science insights delivered to your inbox.</p>
+            <button onclick="alert('Newsletter signup will come soon. Stay tuned!')" 
+                    class="bg-indigo-300 text-indigo-700 px-10 py-4 rounded-2xl text-lg font-semibold hover:bg-red-800 hover:text-black">
+                Subscribe to Weekly Digest
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+    <footer class="bg-black text-gray-400 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <i class="fa-solid fa-atom text-4xl text-indigo-500"></i>
+                <span class="text-3xl font-bold text-white">MATERIALS insider</span>
+            </div>
+	    <p class="mb-4">Educational platform for Materials Science • Made for curious minds</p>
+            <p class="text-sm">© 2026 MATERIALS insider. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isOpen = false;
+
+            hamburger.addEventListener('click', function() {
+                isOpen = !isOpen;
+                if (isOpen) {
+                    mobileMenu.classList.remove('hidden');
+                    hamburger.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            });
+        });
+    </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const grid = document.getElementById('articles-grid');
+  const cards = Array.from(document.querySelectorAll('.article-card'));
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const categoryBtns = document.querySelectorAll('.category-btn');
+  const categorySelect = document.getElementById('category-select');
+  const sortSelect = document.getElementById('sort-select');
+  const topGridBtn = document.getElementById('grid-view-btn');
+  const topListBtn = document.getElementById('list-view-btn');
+  const bottomGridBtns = document.querySelectorAll('.grid-view-btn');
+  const bottomListBtns = document.querySelectorAll('.list-view-btn');
+
+  let currentCategory = 'all';
+  let currentView = 'grid';
+  let currentSort = 'newest';
+  let visibleCount = 0;
+  const PER_PAGE = 6;
+
+  function getFiltered() {
+    let list = cards.slice();
+
+    if (currentCategory !== 'all') {
+      list = list.filter(card => (card.getAttribute('data-category') || '') === currentCategory);
+    }
+
+    list.sort((a, b) => {
+      const da = a.getAttribute('data-date') || '1970-01-01';
+      const db = b.getAttribute('data-date') || '1970-01-01';
+      return currentSort === 'newest' ? (da < db ? 1 : da > db ? -1 : 0)
+                                     : (da < db ? -1 : da > db ? 1 : 0);
+    });
+
+    return list;
+  }
+
+  function updateCategoryUI() {
+    categoryBtns.forEach(btn => {
+      const active = btn.getAttribute('data-category') === currentCategory;
+      btn.classList.toggle('active', active);
+      btn.classList.toggle('bg-indigo-600', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('bg-gray-800', !active);
+      btn.classList.toggle('text-gray-300', !active);
+    });
+    if (categorySelect) categorySelect.value = currentCategory;
+  }
+
+  function updateViewUI() {
+    const isGrid = currentView === 'grid';
+    function styleBtn(btn, active) {
+      btn.classList.toggle('active', active);
+      btn.classList.toggle('bg-indigo-600', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('bg-gray-800', !active);
+      btn.classList.toggle('text-gray-300', !active);
+    }
+    styleBtn(topGridBtn, isGrid);
+    styleBtn(topListBtn, !isGrid);
+    bottomGridBtns.forEach(b => styleBtn(b, isGrid));
+    bottomListBtns.forEach(b => styleBtn(b, !isGrid));
+  }
+
+  function applyView() {
+    if (currentView === 'list') {
+      grid.classList.add('list-view');
+      grid.classList.remove('grid', 'md:grid-cols-2', 'lg:grid-cols-3');
+    } else {
+      grid.classList.remove('list-view');
+      grid.classList.add('grid', 'md:grid-cols-2', 'lg:grid-cols-3');
+    }
+    updateViewUI();
+  }
+
+  /**
+   * @param {Object} options
+   * @param {boolean} options.reset   - true = start from first page
+   * @param {boolean} options.loadMore - true = show next page of articles
+   */
+  function render({ reset = false, loadMore = false } = {}) {
+    if (reset) {
+      visibleCount = 0;
+    }
+
+    const filtered = getFiltered();
+
+    if (loadMore) {
+      // Only increase when user clicks "Load More"
+      visibleCount = Math.min(visibleCount + PER_PAGE, filtered.length);
+    } else if (reset) {
+      // Initial load or category/sort change
+      visibleCount = Math.min(PER_PAGE, filtered.length);
+    }
+    // else → just keep current visibleCount (used by Grid/List toggle)
+
+    // Hide everything first
+    cards.forEach(card => card.classList.add('hidden'));
+
+    // Show only the allowed number
+    for (let i = 0; i < visibleCount; i++) {
+      filtered[i].classList.remove('hidden');
+    }
+
+    // Keep DOM order matching the sorted list
+    filtered.forEach(card => grid.appendChild(card));
+
+    // Show/hide Load More button
+    loadMoreBtn.style.display = visibleCount >= filtered.length ? 'none' : 'inline-flex';
+  }
+
+  // ---- Category ----
+  function setCategory(cat) {
+    currentCategory = cat || 'all';
+    updateCategoryUI();
+    render({ reset: true });
+  }
+
+  categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => setCategory(btn.getAttribute('data-category')));
+  });
+
+  if (categorySelect) {
+    categorySelect.addEventListener('change', () => setCategory(categorySelect.value));
+  }
+
+  // ---- Sort ----
+  if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      render({ reset: true });
+    });
+  }
+
+  // ---- View toggle (Grid / List) ----
+  function setView(view) {
+    currentView = view;
+    applyView();
+    // Important: do NOT increase the number of articles
+    render({});           // keeps current visibleCount
+  }
+
+  topGridBtn.addEventListener('click', () => setView('grid'));
+  topListBtn.addEventListener('click', () => setView('list'));
+  bottomGridBtns.forEach(btn => btn.addEventListener('click', () => setView('grid')));
+  bottomListBtns.forEach(btn => btn.addEventListener('click', () => setView('list')));
+
+  // ---- Load More ----
+  loadMoreBtn.addEventListener('click', () => {
+    render({ loadMore: true });
+  });
+
+  // ---- Counts ----
+  function updateCounts() {
+    const counts = { all: cards.length };
+    cards.forEach(card => {
+      const cat = card.getAttribute('data-category') || '';
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+
+    categoryBtns.forEach(btn => {
+      const cat = btn.getAttribute('data-category');
+      const span = btn.querySelector('.cat-count');
+      if (span) span.textContent = '(' + (counts[cat] || 0) + ')';
+    });
+
+    if (categorySelect) {
+      Array.from(categorySelect.options).forEach(opt => {
+        const cat = opt.value;
+        const label = cat === 'all' ? 'All Categories' : cat;
+        opt.textContent = label + ' (' + (counts[cat] || 0) + ')';
+      });
+    }
+  }
+
+  // ---- Init ----
+  applyView();
+  updateCounts();
+  updateCategoryUI();
+  render({ reset: true });
+});
+</script>
+
+</body>
+</html>

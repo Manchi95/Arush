@@ -23,16 +23,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mark .r1{animation:pulse 3.2s ease-in-out infinite}.mark .r2{animation:pulse 3.2s ease-in-out .6s infinite}.mark .r3{animation:pulse 3.2s ease-in-out 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-.name{letter-spacing:.6em;padding-left:.6em;font-size:26px;font-weight:600;color:var(--gold2)}
+.name{letter-spacing:.6em;padding-left:.6em;font-size:32px;font-weight:600;color:var(--gold2)}
 .rule{width:56px;height:1px;margin:16px 0 12px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.tag{font-size:10px;letter-spacing:.34em;padding-left:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:44px}
-.choice{width:min(320px,82vw);display:flex;flex-direction:column;gap:14px}
-.btn{position:relative;display:block;padding:18px 22px;letter-spacing:.28em;font-size:11px;font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none;
+.tag{font-size:12.5px;letter-spacing:.34em;padding-left:.34em;color:var(--dim);text-transform:uppercase;margin-bottom:44px}
+.choice{width:min(340px,86vw);display:flex;flex-direction:column;gap:14px}
+.btn{position:relative;display:block;padding:22px 22px;letter-spacing:.26em;font-size:14.5px;font-weight:700;text-transform:uppercase;text-align:center;text-decoration:none;
  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .btn.pri{background:linear-gradient(135deg,#f3d98a,#c9992f 55%,#a67c1f);color:#0a0805;box-shadow:0 8px 40px rgba(217,173,74,.3)}
 .btn.sec{background:rgba(217,173,74,.08);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(217,173,74,.55)}
-.btn small{display:block;margin-top:7px;font-size:8.5px;font-weight:500;letter-spacing:.2em;opacity:.7}
-.note{margin-top:26px;font-size:9px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
+.btn small{display:block;margin-top:9px;font-size:11px;font-weight:500;letter-spacing:.2em;opacity:.7}
+.note{margin-top:28px;font-size:11px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
 /* ---------- AR ---------- */
 #ar{position:fixed;inset:0;z-index:10;visibility:hidden;background:radial-gradient(120% 80% at 50% 40%,#17130a,#000)}
 #ar.on{visibility:visible}
@@ -41,9 +41,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tint{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.6) 100%);pointer-events:none}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{position:absolute;inset:0;touch-action:none}
-.back{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+.back{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:12px 18px;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);
  border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.6);backdrop-filter:blur(8px)}
-.hud{position:absolute;z-index:30;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;font-size:9.5px;letter-spacing:.26em;color:#9c8b5c;text-transform:uppercase;pointer-events:none;padding:0 16px;line-height:1.8}
+.hud{position:absolute;z-index:30;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;font-size:11.5px;letter-spacing:.22em;color:#9c8b5c;text-transform:uppercase;pointer-events:none;padding:0 16px;line-height:1.8}
 /* scan guide */
 #scan{position:absolute;left:50%;top:46%;width:min(70vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s,transform .5s}
 #scan svg{width:100%;height:100%;overflow:visible}
@@ -52,8 +52,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #scan .p:nth-child(odd){animation-delay:.4s}
 #scan.ok .g{stroke:#fff;stroke-dasharray:none}
 #scan.gone{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
-#scanTxt{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:rgba(0,0,0,.62);padding:9px 14px;top:calc(100% + 18px);text-align:center;font-size:9.5px;letter-spacing:.28em;color:var(--gold2);text-transform:uppercase;line-height:1.9}
-#found{position:absolute;z-index:31;left:0;right:0;top:20%;text-align:center;font-size:12px;letter-spacing:.5em;padding-left:.5em;color:var(--gold2);opacity:0;pointer-events:none;text-shadow:0 0 18px var(--gold)}
+#scanTxt{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:rgba(0,0,0,.62);padding:9px 14px;top:calc(100% + 18px);text-align:center;font-size:12px;letter-spacing:.24em;color:var(--gold2);text-transform:uppercase;line-height:1.9}
+#found{position:absolute;z-index:31;left:0;right:0;top:20%;text-align:center;font-size:14px;letter-spacing:.5em;padding-left:.5em;color:var(--gold2);opacity:0;pointer-events:none;text-shadow:0 0 18px var(--gold)}
 #found.show{animation:fl 1.6s ease-out forwards}
 @keyframes fl{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 /* card */
@@ -77,29 +77,30 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  background:radial-gradient(circle at 35% 30%,rgba(243,217,138,.28),rgba(10,8,4,.82) 62%);border:1px solid var(--gold);color:var(--gold2);
  box-shadow:0 0 22px rgba(217,173,74,.45),inset 0 0 14px rgba(217,173,74,.2);backdrop-filter:blur(4px);transition:opacity .5s}
 .orb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.orb .lab{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;white-space:nowrap;color:var(--gold2);text-shadow:0 1px 6px #000}
+.orb .lab{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;white-space:nowrap;color:var(--gold2);text-shadow:0 1px 6px #000}
 .orb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(217,173,74,.35);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 /* sheet + popup + denied */
 #sheet{position:absolute;z-index:40;left:0;right:0;bottom:0;padding:26px 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(rgba(6,5,3,.92),#050403);border-top:1px solid var(--gold);
  transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(14px);text-align:center}
 #sheet.open{transform:none}
-#sheet h3{font-size:10px;letter-spacing:.4em;padding-left:.4em;color:var(--dim);text-transform:uppercase;font-weight:600}
-#sheet p{margin:12px 0 20px;font-size:18px;letter-spacing:.05em;color:var(--gold2);word-break:break-word;line-height:1.4}
+#sheet h3{font-size:12.5px;letter-spacing:.4em;padding-left:.4em;color:var(--dim);text-transform:uppercase;font-weight:600}
+#sheet p{margin:12px 0 22px;font-size:21px;letter-spacing:.05em;color:var(--gold2);word-break:break-word;line-height:1.4}
 #sheet .btn{margin:0 auto;width:min(320px,100%)}
-.x{margin-top:14px;font-size:9.5px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;padding:8px}
+#sH{margin:14px auto 0;max-width:320px;font-size:12px;line-height:1.7;letter-spacing:.06em;color:var(--dim)}
+.x{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;padding:8px}
 #pop,#denied{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);padding:20px;touch-action:auto}
 #pop.open,#denied.open{display:flex}
 .panel{width:min(440px,100%);max-height:92vh;overflow:auto;background:linear-gradient(#0d0a05,#050403);border:1px solid var(--gold);padding:28px 26px 22px;text-align:center;box-shadow:0 0 70px rgba(217,173,74,.25);user-select:text;-webkit-user-select:text}
-.panel h2{letter-spacing:.5em;padding-left:.5em;font-size:20px;font-weight:600;color:var(--gold2)}
-.panel .role{margin:10px 0 22px;font-size:10px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;line-height:1.8}
+.panel h2{letter-spacing:.5em;padding-left:.5em;font-size:24px;font-weight:600;color:var(--gold2)}
+.panel .role{margin:10px 0 22px;font-size:12.5px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;line-height:1.8}
 .row{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 0;border-top:1px solid rgba(217,173,74,.18)}
-.row .k{width:74px;flex:none;font-size:8.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
-.row .v{flex:1;font-size:14px;color:#efe6cc;word-break:break-all}
+.row .k{width:84px;flex:none;font-size:10.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.row .v{flex:1;font-size:16.5px;color:#efe6cc;word-break:break-all}
 .row .v a{color:inherit;text-decoration:none}
-.row button{font-size:8.5px;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase;border:1px solid rgba(217,173,74,.5);padding:7px 10px}
+.row button{font-size:10.5px;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase;border:1px solid rgba(217,173,74,.5);padding:7px 10px}
 .panel .btn{margin:20px auto 0;width:100%}
-#denied .panel p{margin:14px 0 22px;font-size:13px;line-height:1.7;color:#cfc3a3;letter-spacing:.03em}
+#denied .panel p{margin:14px 0 22px;font-size:15px;line-height:1.7;color:#cfc3a3;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -107,9 +108,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <!-- ============ 1. CHOICE ============ -->
 <div id="menu">
   <svg class="mark" viewBox="0 0 100 100" id="mark"></svg>
-  <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Choose how to connect</div>
+  <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Your digital card</div>
   <div class="choice">
-    <button class="btn sec" id="bSave">Save contact<small id="sSave"></small></button>
     <button class="btn pri" id="bAR">Enter AR experience<small id="sAR"></small></button>
   </div>
   <div class="note" id="note"></div>
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div id="found">CARD DETECTED</div>
   <button class="back" id="bBack">← Exit</button>
   <div class="hud" id="hud"></div>
-  <div id="sheet"><h3 id="sT"></h3><p id="sV"></p><a class="btn pri" id="sA" href="#"></a><button class="x" id="sX">Close</button></div>
+  <div id="sheet"><h3 id="sT"></h3><p id="sV"></p><a class="btn pri" id="sA" href="#"></a><div id="sH"></div><a id="sB" class="x" href="arush.vcf" style="display:none;text-decoration:none">Nothing happened? Get the contact file instead</a><button class="x" id="sX">Close</button></div>
 </div>
 
 <!-- desktop contact popup -->
@@ -166,8 +166,9 @@ const CFG = {
   email:    "info@arush.lk",
   linkedin: "https://www.linkedin.com/in/manchana-arush-800098146",
   country:  "Sri Lanka",
+  note:     "Managing Director, Arush Industries, Sri Lanka.",
   sites: [
-    { label:"Arush",            url:"https://www.arush.lk" },
+    { label:"Arush",            url:"https://arush.lk" },
     { label:"Material Insider", url:"https://www.materialinsider.com" },
     { label:"Industries",       url:"https://www.arushindustries.lk" }
   ]
@@ -211,20 +212,26 @@ const ITEMS=[
 /* ---------- save to contacts ---------- */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const ANDROID=/Android/i.test(navigator.userAgent);
-/* Android: opens the phone's own "New contact" screen, already filled in. No file involved. */
+function vcard(){                                    // the contact card, built from CFG above
+  const L=["BEGIN:VCARD","VERSION:3.0","N:;"+CFG.name+";;;","FN:"+CFG.name,"TITLE:"+CFG.title,"ORG:"+CFG.company];
+  if(CFG.phone)L.push("TEL;TYPE=CELL:"+CFG.phone); if(CFG.email)L.push("EMAIL:"+CFG.email);
+  CFG.sites.forEach(x=>L.push("URL:"+x.url)); if(CFG.linkedin)L.push("URL:"+CFG.linkedin);
+  L.push("ADR:;;;;;;"+CFG.country); if(CFG.note)L.push("NOTE:"+CFG.note); L.push("END:VCARD");
+  return L.join("\r\n");
+}
+/* Android: opens the phone's own "New contact" form, already filled in. No file involved. */
 function androidIntentUrl(){
   const e=encodeURIComponent, notes=[...CFG.sites.map(s=>s.url),CFG.linkedin].filter(Boolean).join("\n");
-  const fb=new URL("arush.vcf",location.href).href;                       // only used if the phone has no Contacts app
   return "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/contact;"+
     "S.name="+e(CFG.name)+";S.phone="+e(CFG.phone)+";S.email="+e(CFG.email)+";S.company="+e(CFG.company)+
-    ";S.job_title="+e(CFG.title)+";S.notes="+e(notes)+";S.browser_fallback_url="+e(fb)+";end";
+    ";S.job_title="+e(CFG.title)+";S.notes="+e(CFG.note||notes)+";end";       // no auto-fallback: nothing downloads by itself
 }
-if(TEST)window.__intent=androidIntentUrl;
+if(TEST){window.__intent=androidIntentUrl;window.__vcard=vcard;}
 function saveContact(){
   burst(innerWidth/2,innerHeight*.45,60);
-  if(ANDROID){ location.href=androidIntentUrl(); return; }
-  // iPhone: opening a contact card shows Apple's "Add Contact" sheet (it is not a download). Needs arush.vcf on the server.
-  const a=document.createElement("a");a.href="arush.vcf";a.rel="noopener";if(IOS)a.target="_blank";
+  if(ANDROID){ const f=document.createElement("a");f.href="arush.vcf";f.rel="noopener";document.body.appendChild(f);f.click();f.remove(); return; }
+  // iPhone / others: the contact card sits inside the link itself, so no server file is needed
+  const a=document.createElement("a");a.href="data:text/vcard;charset=utf-8,"+encodeURIComponent(vcard());a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
 }
 /* desktop: show the details in a popup */
@@ -325,9 +332,7 @@ function begin(m){
   if(IS_DESKTOP){ if(m==="save")showDetails(); else enterScene(false); return; }
   enterScene(true);
 }
-$("#bSave").onclick=()=>begin("save");
 $("#bAR").onclick=()=>begin("ar");
-$("#sSave").textContent=IS_DESKTOP?"Shows my details here":"Point camera at card front";
 $("#sAR").textContent=IS_DESKTOP?"No camera needed on desktop":"Point camera at card front";
 $("#note").innerHTML=IS_DESKTOP?"Open this page on your phone<br>and scan the card for the full experience.":"Your camera feed stays on your phone.<br>Nothing is recorded or uploaded.";
 
@@ -387,9 +392,15 @@ function buildOrbs(){
   });
 }
 function openSheet(it){
-  $("#sT").textContent=it.t;$("#sV").textContent=it.v;const a=$("#sA");a.textContent=it.btn;
+  $("#sT").textContent=it.t;$("#sV").textContent=it.v;const a=$("#sA");a.textContent=it.btn;$("#sB").style.display="none";
+  if(it.k==="save"&&ANDROID){                          // permission box: a direct <a> tap opens the Contacts app
+    a.removeAttribute("target");a.onclick=null;a.href=androidIntentUrl();a.textContent="Allow & open Contacts";
+    $("#sH").textContent="Allow this page to open your Contacts app to save "+CFG.name+"?";$("#sB").style.display="block";
+    $("#sheet").classList.add("open");return;
+  }
   if(it.act){a.removeAttribute("target");a.href="#";a.onclick=e=>{e.preventDefault();it.act();};}
   else{a.href=it.href;a.onclick=null;if(it.ext){a.target="_blank";a.rel="noopener";}else a.removeAttribute("target");}
+  $("#sH").textContent=(it.act&&!IS_DESKTOP)?"Your phone will offer a small contact file. Tap Open, then Save.":"";
   $("#sheet").classList.add("open");
 }
 $("#sX").onclick=()=>$("#sheet").classList.remove("open");

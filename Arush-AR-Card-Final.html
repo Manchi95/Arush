@@ -29,9 +29,6 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 .btn.sec{background:rgba(217,173,74,.08);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(217,173,74,.55)}
 .btn small{display:block;margin-top:7px;font-size:8.5px;font-weight:500;letter-spacing:.2em;opacity:.7}
 .note{margin-top:26px;font-size:9px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
-#toast{position:fixed;z-index:100;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
- padding:12px 18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#0a0805;background:linear-gradient(135deg,#f3d98a,#c9992f);transition:opacity .3s,transform .3s;white-space:nowrap}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 #ar{position:fixed;inset:0;z-index:10;display:none;background:#000}
 #ar.on{display:block}
@@ -69,7 +66,7 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
   <svg class="mark" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="12"/><circle class="r2" cx="50" cy="50" r="26"/><circle class="r3" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="3" style="fill:#f3d98a;stroke:none"/></svg>
   <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Choose how to connect</div>
   <div class="choice">
-    <button type="button" class="btn sec" id="bSave">Save contact<small>Add to your phone contacts</small></button>
+    <button type="button" class="btn sec" id="bSave" onclick="askAndSaveContact()">Save contact<small>Add to your phone contacts</small></button>
     <button type="button" class="btn pri" id="bAR">Enter AR experience<small>Requires the physical Arush card</small></button>
   </div>
   <div class="note">Camera stays on your device. Nothing is recorded.</div>
@@ -94,7 +91,7 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="cs">ARUSH INDUSTRIES</div>
     </div>
     <div id="actions">
-      <button type="button" class="chip pri" id="aSave">Save contact</button>
+      <button type="button" class="chip pri" id="aSave" onclick="askAndSaveContact()">Save contact</button>
       <a class="chip" href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
       <a class="chip" href="https://www.materialinsider.com" target="_blank" rel="noopener">Materials Insider</a>
       <a class="chip" href="https://www.arushindustries.lk" target="_blank" rel="noopener">Arush Industries</a>
@@ -110,127 +107,84 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
 </div>
 
-<div id="toast">Opening contacts…</div>
-
 <script>
 const CFG = {
-  targetSrc: "targets.mind",
+  targetSrc: "targets.mind"
+};
+
+const contact = {
   name: "Arush",
   phone: "+94713917040",
   email: "info@arush.lk",
   company: "Arush Industries",
-  title: "Managing Director"
+  jobTitle: "Managing Director"
 };
 
-const VCARD = [
-  "BEGIN:VCARD",
-  "VERSION:3.0",
-  "N:;Arush;;;",
-  "FN:Arush",
-  "TITLE:Managing Director",
-  "ORG:Arush Industries",
-  "TEL;TYPE=CELL:+94713917040",
-  "EMAIL:info@arush.lk",
-  "URL:https://arush.lk",
-  "URL:https://www.materialinsider.com",
-  "URL:https://www.arushindustries.lk",
-  "URL:https://www.linkedin.com/in/manchana-arush-800098146",
-  "ADR:;;;;;;Sri Lanka",
-  "NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.",
-  "END:VCARD"
-].join("\r\n");
+/* Ask permission, then open Contacts app (no .vcf download) */
+function askAndSaveContact() {
+  const userConfirmed = confirm(
+    "Do you want to open your Contacts app to save Arush's details?"
+  );
+  if (!userConfirmed) return;
 
-function $(s){ return document.querySelector(s); }
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-function toast(msg){
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2200);
+  if (isAndroid) {
+    // Android Intent — opens native Add Contact screen (no file download)
+    const intentUrl =
+      "intent:#Intent;" +
+      "action=android.intent.action.INSERT;" +
+      "type=vnd.android.cursor.dir/contact;" +
+      "S.name=" + encodeURIComponent(contact.name) + ";" +
+      "S.phone=" + encodeURIComponent(contact.phone) + ";" +
+      "S.email=" + encodeURIComponent(contact.email) + ";" +
+      "S.company=" + encodeURIComponent(contact.company) + ";" +
+      "S.job_title=" + encodeURIComponent(contact.jobTitle) + ";" +
+      "end";
+    window.location.href = intentUrl;
+    return;
+  }
+
+  if (isIOS) {
+    // iPhone: open Add Contact sheet via vCard (no separate download step on most iOS versions)
+    const vcard = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:;" + contact.name + ";;;",
+      "FN:" + contact.name,
+      "TITLE:" + contact.jobTitle,
+      "ORG:" + contact.company,
+      "TEL;TYPE=CELL:" + contact.phone,
+      "EMAIL:" + contact.email,
+      "URL:https://arush.lk",
+      "URL:https://www.materialinsider.com",
+      "URL:https://www.arushindustries.lk",
+      "URL:https://www.linkedin.com/in/manchana-arush-800098146",
+      "ADR:;;;;;;Sri Lanka",
+      "NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.",
+      "END:VCARD"
+    ].join("\r\n");
+    window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+    return;
+  }
+
+  // Desktop / other — show details (no file forced)
+  alert(
+    contact.name + "\n" +
+    contact.jobTitle + ", " + contact.company + "\n" +
+    contact.phone + "\n" +
+    contact.email
+  );
 }
 
+const $ = s => document.querySelector(s);
 function setStatus(text, mode){
   const statusEl = $("#status");
   if(!statusEl) return;
   statusEl.textContent = text;
   statusEl.className = "msg" + (mode === "ok" ? " ok" : mode === "dim" ? " dim" : "");
 }
-
-/* ---------- SAVE CONTACT (Android-friendly) ---------- */
-async function saveContact(e){
-  if(e){ e.preventDefault(); e.stopPropagation(); }
-  toast("Opening contacts…");
-
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-  // 1) Android: native Add Contact intent (correct format)
-  if(isAndroid){
-    const intent =
-      "intent:#Intent;" +
-      "action=android.intent.action.INSERT;" +
-      "type=vnd.android.cursor.dir/contact;" +
-      "S.name=" + encodeURIComponent(CFG.name) + ";" +
-      "S.phone=" + encodeURIComponent(CFG.phone) + ";" +
-      "S.email=" + encodeURIComponent(CFG.email) + ";" +
-      "S.company=" + encodeURIComponent(CFG.company) + ";" +
-      "S.job_title=" + encodeURIComponent(CFG.title) + ";" +
-      "end";
-
-    // Prefer <a> click — more reliable than location.href on some WebViews
-    const a = document.createElement("a");
-    a.href = intent;
-    a.style.display = "none";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    // 2) Fallback after a moment: Web Share with vCard (Chrome Android)
-    setTimeout(async () => {
-      try{
-        if(navigator.share && navigator.canShare){
-          const file = new File([VCARD], "Arush.vcf", { type: "text/x-vcard" });
-          if(navigator.canShare({ files: [file] })){
-            await navigator.share({ files: [file], title: "Arush", text: "Arush contact" });
-            return;
-          }
-        }
-      }catch(err){ /* user cancelled or unsupported */ }
-
-      // 3) Last fallback: open vCard in-place (may still download on some phones)
-      window.location.href = "data:text/x-vcard;charset=utf-8," + encodeURIComponent(VCARD);
-    }, 700);
-    return;
-  }
-
-  // iOS: data URI usually opens Add Contact
-  if(isIOS){
-    window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
-    return;
-  }
-
-  // Desktop / other: try share, else open data URI
-  try{
-    if(navigator.share && navigator.canShare){
-      const file = new File([VCARD], "Arush.vcf", { type: "text/vcard" });
-      if(navigator.canShare({ files: [file] })){
-        await navigator.share({ files: [file], title: "Arush" });
-        return;
-      }
-    }
-  }catch(err){}
-
-  window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
-}
-
-// Bind after DOM is ready
-function bindSaveButtons(){
-  const b1 = $("#bSave");
-  const b2 = $("#aSave");
-  if(b1) b1.addEventListener("click", saveContact);
-  if(b2) b2.addEventListener("click", saveContact);
-}
-bindSaveButtons();
 
 /* ---------- AR (MindAR) ---------- */
 let mindarThree = null;

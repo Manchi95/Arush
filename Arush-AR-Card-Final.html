@@ -29,21 +29,21 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 .btn.sec{background:rgba(217,173,74,.08);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(217,173,74,.55)}
 .btn small{display:block;margin-top:7px;font-size:8.5px;font-weight:500;letter-spacing:.2em;opacity:.7}
 .note{margin-top:26px;font-size:9px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
+#toast{position:fixed;z-index:100;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+ padding:12px 18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#0a0805;background:linear-gradient(135deg,#f3d98a,#c9992f);transition:opacity .3s,transform .3s;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 #ar{position:fixed;inset:0;z-index:10;display:none;background:#000}
 #ar.on{display:block}
 #mindar-container{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #mindar-container canvas{display:block}
-
 .back{position:absolute;z-index:50;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
  border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.7);backdrop-filter:blur(8px)}
-
 #hud{position:absolute;z-index:45;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);text-align:center;pointer-events:none;padding:0 20px}
 #hud .msg{display:inline-block;padding:10px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
  background:rgba(6,5,3,.55);border:1px solid rgba(217,173,74,.35);backdrop-filter:blur(6px)}
 #hud .msg.dim{color:var(--dim)}
 #hud .msg.ok{color:#0a0805;background:linear-gradient(135deg,#f3d98a,#c9992f);border:0;font-weight:700}
-
 #foundPanel{position:absolute;z-index:46;left:0;right:0;bottom:0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);
  background:linear-gradient(transparent,rgba(0,0,0,.85) 30%);display:none;flex-direction:column;align-items:center;gap:14px}
 #foundPanel.show{display:flex}
@@ -56,7 +56,6 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 #actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:400px}
 .chip{padding:12px 14px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);background:rgba(6,5,3,.8);border:1px solid rgba(217,173,74,.5);backdrop-filter:blur(8px)}
 .chip.pri{background:linear-gradient(135deg,#f3d98a,#c9992f);color:#0a0805;border:0;font-weight:700}
-
 #errorBox{position:absolute;z-index:55;left:16px;right:16px;top:50%;transform:translateY(-50%);display:none;padding:22px;border:1px solid rgba(217,173,74,.4);background:#0a0907;text-align:center}
 #errorBox.show{display:block}
 #errorBox h3{font-size:11px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:12px}
@@ -70,15 +69,15 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
   <svg class="mark" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="12"/><circle class="r2" cx="50" cy="50" r="26"/><circle class="r3" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="3" style="fill:#f3d98a;stroke:none"/></svg>
   <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Choose how to connect</div>
   <div class="choice">
-    <button class="btn sec" id="bSave">Save contact<small>Add to your phone contacts</small></button>
-    <button class="btn pri" id="bAR">Enter AR experience<small>Requires the physical Arush card</small></button>
+    <button type="button" class="btn sec" id="bSave">Save contact<small>Add to your phone contacts</small></button>
+    <button type="button" class="btn pri" id="bAR">Enter AR experience<small>Requires the physical Arush card</small></button>
   </div>
   <div class="note">Camera stays on your device. Nothing is recorded.</div>
 </div>
 
 <div id="ar">
   <div id="mindar-container"></div>
-  <button class="back" id="bBack">← Exit</button>
+  <button type="button" class="back" id="bBack">← Exit</button>
   <div id="hud"><span class="msg dim" id="status">Starting camera…</span></div>
   <div id="foundPanel">
     <div class="cardPreview">
@@ -95,7 +94,7 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="cs">ARUSH INDUSTRIES</div>
     </div>
     <div id="actions">
-      <button class="chip pri" id="aSave">Save contact</button>
+      <button type="button" class="chip pri" id="aSave">Save contact</button>
       <a class="chip" href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
       <a class="chip" href="https://www.materialinsider.com" target="_blank" rel="noopener">Materials Insider</a>
       <a class="chip" href="https://www.arushindustries.lk" target="_blank" rel="noopener">Arush Industries</a>
@@ -111,6 +110,8 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
 </div>
 
+<div id="toast">Opening contacts…</div>
+
 <script>
 const CFG = {
   targetSrc: "targets.mind",
@@ -121,38 +122,52 @@ const CFG = {
   title: "Managing Director"
 };
 
-const VCARD = `BEGIN:VCARD
-VERSION:3.0
-N:;Arush;;;
-FN:Arush
-TITLE:Managing Director
-ORG:Arush Industries
-TEL;TYPE=CELL:+94713917040
-EMAIL:info@arush.lk
-URL:https://arush.lk
-URL:https://www.materialinsider.com
-URL:https://www.arushindustries.lk
-URL:https://www.linkedin.com/in/manchana-arush-800098146
-ADR:;;;;;;Sri Lanka
-NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.
-END:VCARD`;
+const VCARD = [
+  "BEGIN:VCARD",
+  "VERSION:3.0",
+  "N:;Arush;;;",
+  "FN:Arush",
+  "TITLE:Managing Director",
+  "ORG:Arush Industries",
+  "TEL;TYPE=CELL:+94713917040",
+  "EMAIL:info@arush.lk",
+  "URL:https://arush.lk",
+  "URL:https://www.materialinsider.com",
+  "URL:https://www.arushindustries.lk",
+  "URL:https://www.linkedin.com/in/manchana-arush-800098146",
+  "ADR:;;;;;;Sri Lanka",
+  "NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.",
+  "END:VCARD"
+].join("\r\n");
 
-const $ = s => document.querySelector(s);
-const statusEl = $("#status");
+function $(s){ return document.querySelector(s); }
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
 function setStatus(text, mode){
+  const statusEl = $("#status");
+  if(!statusEl) return;
   statusEl.textContent = text;
   statusEl.className = "msg" + (mode === "ok" ? " ok" : mode === "dim" ? " dim" : "");
 }
 
-/* Save contact: Android Intent (native Add Contact) / iOS data vCard */
-function saveContact(){
+/* ---------- SAVE CONTACT (Android-friendly) ---------- */
+async function saveContact(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
+  toast("Opening contacts…");
+
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  if (isAndroid) {
-    // Opens native Add Contact screen — user only taps Save (no .vcf download)
+  // 1) Android: native Add Contact intent (correct format)
+  if(isAndroid){
     const intent =
-      "intent://#Intent;" +
+      "intent:#Intent;" +
       "action=android.intent.action.INSERT;" +
       "type=vnd.android.cursor.dir/contact;" +
       "S.name=" + encodeURIComponent(CFG.name) + ";" +
@@ -161,33 +176,80 @@ function saveContact(){
       "S.company=" + encodeURIComponent(CFG.company) + ";" +
       "S.job_title=" + encodeURIComponent(CFG.title) + ";" +
       "end";
-    window.location.href = intent;
+
+    // Prefer <a> click — more reliable than location.href on some WebViews
+    const a = document.createElement("a");
+    a.href = intent;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    // 2) Fallback after a moment: Web Share with vCard (Chrome Android)
+    setTimeout(async () => {
+      try{
+        if(navigator.share && navigator.canShare){
+          const file = new File([VCARD], "Arush.vcf", { type: "text/x-vcard" });
+          if(navigator.canShare({ files: [file] })){
+            await navigator.share({ files: [file], title: "Arush", text: "Arush contact" });
+            return;
+          }
+        }
+      }catch(err){ /* user cancelled or unsupported */ }
+
+      // 3) Last fallback: open vCard in-place (may still download on some phones)
+      window.location.href = "data:text/x-vcard;charset=utf-8," + encodeURIComponent(VCARD);
+    }, 700);
     return;
   }
 
-  // iPhone / others: open Add Contact sheet via vCard data URI
+  // iOS: data URI usually opens Add Contact
+  if(isIOS){
+    window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
+    return;
+  }
+
+  // Desktop / other: try share, else open data URI
+  try{
+    if(navigator.share && navigator.canShare){
+      const file = new File([VCARD], "Arush.vcf", { type: "text/vcard" });
+      if(navigator.canShare({ files: [file] })){
+        await navigator.share({ files: [file], title: "Arush" });
+        return;
+      }
+    }
+  }catch(err){}
+
   window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
 }
-$("#bSave").onclick = saveContact;
-$("#aSave").onclick = saveContact;
 
+// Bind after DOM is ready
+function bindSaveButtons(){
+  const b1 = $("#bSave");
+  const b2 = $("#aSave");
+  if(b1) b1.addEventListener("click", saveContact);
+  if(b2) b2.addEventListener("click", saveContact);
+}
+bindSaveButtons();
+
+/* ---------- AR (MindAR) ---------- */
 let mindarThree = null;
 let running = false;
 let raf = 0;
 
 async function checkTarget(){
   try{
-    const r = await fetch(CFG.targetSrc + "?t=" + Date.now(), {method:"GET", cache:"no-store"});
-    if(!r.ok) return {ok:false, detail:"HTTP " + r.status + " for " + CFG.targetSrc};
+    const r = await fetch(CFG.targetSrc + "?t=" + Date.now(), { method:"GET", cache:"no-store" });
+    if(!r.ok) return { ok:false, detail:"HTTP " + r.status + " for " + CFG.targetSrc };
     const buf = await r.arrayBuffer();
-    if(buf.byteLength < 1000) return {ok:false, detail:"targets.mind is empty or invalid (" + buf.byteLength + " bytes)"};
-    return {ok:true, detail:buf.byteLength + " bytes"};
+    if(buf.byteLength < 1000) return { ok:false, detail:"targets.mind is empty or invalid (" + buf.byteLength + " bytes)" };
+    return { ok:true, detail:buf.byteLength + " bytes" };
   }catch(e){
-    return {ok:false, detail:String(e.message || e)};
+    return { ok:false, detail:String(e.message || e) };
   }
 }
 
-$("#bAR").onclick = async () => {
+$("#bAR").addEventListener("click", async () => {
   $("#errorBox").classList.remove("show");
   $("#foundPanel").classList.remove("show");
   setStatus("Checking target file…", "dim");
@@ -215,7 +277,7 @@ $("#bAR").onclick = async () => {
   $("#ar").classList.add("on");
   setStatus("Starting camera…", "dim");
   await startAR();
-};
+});
 
 async function startAR(){
   if(running) return;
@@ -291,11 +353,11 @@ async function stopAR(){
   $("#errorBox").classList.remove("show");
 }
 
-$("#bBack").onclick = async () => {
+$("#bBack").addEventListener("click", async () => {
   await stopAR();
   $("#ar").classList.remove("on");
   $("#menu").classList.remove("hide");
-};
+});
 </script>
 </body>
 </html>

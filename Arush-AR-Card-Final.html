@@ -6,14 +6,16 @@
 <title>ARUSH · AR Card</title>
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Arush — Managing Director, Arush Industries. Official AR business card.">
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <style>
 :root{--gold:#d9ad4a;--gold2:#f3d98a;--dim:#8a7a52}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#eadfc0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-#menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+#menu{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:radial-gradient(120% 80% at 50% 35%,#1a1409 0%,#070604 55%,#000 100%);transition:opacity .5s,visibility .5s}
-#menu.hide{opacity:0;visibility:hidden}
+#menu.hide{opacity:0;visibility:hidden;pointer-events:none}
 .mark{width:96px;height:96px;margin-bottom:26px;filter:drop-shadow(0 0 22px rgba(217,173,74,.45))}
 .mark circle{fill:none;stroke:var(--gold);stroke-width:1;transform-origin:50px 50px}
 .mark .r1{animation:pulse 3.2s ease-in-out infinite}.mark .r2{animation:pulse 3.2s ease-in-out .6s infinite}.mark .r3{animation:pulse 3.2s ease-in-out 1.2s infinite}
@@ -28,135 +30,204 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn.sec{background:rgba(217,173,74,.08);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(217,173,74,.55)}
 .btn small{display:block;margin-top:7px;font-size:8.5px;font-weight:500;letter-spacing:.2em;opacity:.7}
 .note{margin-top:26px;font-size:9px;letter-spacing:.2em;color:#5d5338;text-transform:uppercase;text-align:center;line-height:1.8;padding:0 24px}
-#ar{position:fixed;inset:0;z-index:10;visibility:hidden;background:radial-gradient(120% 80% at 50% 40%,#17130a,#000)}
+
+#ar{position:fixed;inset:0;z-index:10;visibility:hidden}
 #ar.on{visibility:visible}
-#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-#cam.live{opacity:1}
-.tint{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%),linear-gradient(rgba(217,173,74,.05),rgba(217,173,74,.05));pointer-events:none}
-#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#stage{position:absolute;inset:0;touch-action:none;opacity:0;transition:opacity .6s;pointer-events:none}
-#stage.show{opacity:1;pointer-events:auto}
-.back{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
- border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.6);backdrop-filter:blur(8px)}
-.hud{position:absolute;z-index:30;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);text-align:center;font-size:9.5px;letter-spacing:.28em;color:#9c8b5c;text-transform:uppercase;pointer-events:none}
-#gate{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .45s}
-#gate.hide{opacity:0;visibility:hidden}
-#gate .frame{width:min(58vw,260px);aspect-ratio:55/90;border:1px solid rgba(243,217,138,.55);position:relative;clip-path:polygon(0 0,calc(100% - 12%) 0,100% 7%,100% 100%,0 100%)}
-#gate .frame i{position:absolute;width:22px;height:22px;border:2px solid var(--gold2)}
-#gate .frame i:nth-child(1){left:-1px;top:-1px;border-right:0;border-bottom:0}
-#gate .frame i:nth-child(2){right:-1px;top:-1px;border-left:0;border-bottom:0}
-#gate .frame i:nth-child(3){left:-1px;bottom:-1px;border-right:0;border-top:0}
-#gate .frame i:nth-child(4){right:-1px;bottom:-1px;border-left:0;border-top:0}
-#gate .frame b{position:absolute;left:8%;right:8%;height:2px;top:8%;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 12px var(--gold);animation:sweep 1.4s ease-in-out infinite alternate}
-@keyframes sweep{to{top:calc(92% - 2px)}}
-#gate .hint{margin-top:28px;text-align:center}
-#gate .hint h2{font-size:11px;letter-spacing:.38em;padding-left:.38em;color:var(--gold2);text-transform:uppercase;margin-bottom:10px}
-#gate .hint p{font-size:10px;letter-spacing:.16em;color:var(--dim);line-height:1.7;text-transform:uppercase;padding:0 28px}
-#gate .meter{width:min(200px,50vw);height:3px;margin-top:22px;background:rgba(217,173,74,.15);border-radius:2px;overflow:hidden}
-#gate .meter span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c9992f,var(--gold2));transition:width .15s linear;box-shadow:0 0 10px rgba(243,217,138,.5)}
-#scan{position:absolute;left:50%;top:46%;width:min(62vw,300px);aspect-ratio:55/85;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .5s;opacity:0}
-#scan.show{opacity:1}
-#scan i{position:absolute;width:26px;height:26px;border:2px solid var(--gold2)}
-#scan i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#scan i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-#scan i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#scan i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-#scan b{position:absolute;left:6%;right:6%;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 14px var(--gold);animation:sweep 1.1s ease-in-out infinite alternate}
-#scan span{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;font-size:9.5px;letter-spacing:.3em;color:var(--gold2)}
-#scan.gone{opacity:0}
-#cardwrap{position:absolute;left:0;top:0;width:0;height:0;perspective:900px;z-index:5}
-#card{position:absolute;width:var(--cw);height:var(--ch);left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,calc(100% - 13%) 0,100% 8.5%,100% 100%,0 100%);background:#060504;overflow:hidden;box-shadow:0 0 60px rgba(217,173,74,.22)}
-.face::before{content:"";position:absolute;inset:3.5%;border:1px solid rgba(217,173,74,.75);clip-path:polygon(0 0,calc(100% - 12%) 0,100% 8%,100% 100%,0 100%)}
-.face::after{content:"";position:absolute;inset:6%;border:1px solid rgba(217,173,74,.3)}
-.face.bk{transform:rotateY(180deg)}
-.sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(243,217,138,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;z-index:3}
-@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.crys{position:absolute;left:50%;top:36%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%)}
-.cname{position:absolute;left:0;right:0;top:64%;text-align:center;letter-spacing:.5em;padding-left:.5em;font-size:calc(var(--cw)*.1);font-weight:600;color:var(--gold2)}
-.crule{position:absolute;left:36%;right:36%;top:74%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.csub{position:absolute;left:0;right:0;top:78%;text-align:center;letter-spacing:.28em;padding-left:.28em;font-size:calc(var(--cw)*.042);color:var(--dim)}
-.bk .cname{top:40%}.bk .crule{top:50%}.bk .csub{top:56%}
-.orb{position:absolute;left:0;top:0;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:grid;place-items:center;will-change:transform;background:radial-gradient(circle at 35% 30%,rgba(243,217,138,.28),rgba(10,8,4,.82) 62%);border:1px solid var(--gold);color:var(--gold2);box-shadow:0 0 22px rgba(217,173,74,.45),inset 0 0 14px rgba(217,173,74,.2);backdrop-filter:blur(4px)}
-.orb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.orb .lab{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;white-space:nowrap;color:var(--gold2);text-shadow:0 1px 6px #000}
-.orb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(217,173,74,.35);animation:ping 2.4s ease-out infinite}
-@keyframes ping{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-#sheet{position:absolute;z-index:40;left:0;right:0;bottom:0;padding:26px 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(rgba(6,5,3,.92),#050403);border-top:1px solid var(--gold);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(14px);text-align:center}
-#sheet.open{transform:none}
-#sheet h3{font-size:10px;letter-spacing:.4em;padding-left:.4em;color:var(--dim);text-transform:uppercase;font-weight:600}
-#sheet p{margin:12px 0 20px;font-size:17px;letter-spacing:.06em;color:var(--gold2);word-break:break-all}
-#sheet .btn{display:block;text-decoration:none;margin:0 auto;width:min(320px,100%)}
-#sheet .x{margin-top:14px;font-size:9.5px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;padding:8px}
-#detectCanvas{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#mindar-container{position:absolute;inset:0}
+.back{position:absolute;z-index:40;top:calc(env(safe-area-inset-top) + 14px);left:14px;padding:11px 16px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);
+ border:1px solid rgba(217,173,74,.5);background:rgba(6,5,3,.65);backdrop-filter:blur(8px)}
+#status{position:absolute;z-index:40;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;font-size:10px;letter-spacing:.28em;color:var(--gold2);text-transform:uppercase;pointer-events:none;text-shadow:0 1px 8px #000}
+#status.dim{color:var(--dim)}
+
+#overlayUI{position:absolute;inset:0;z-index:35;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
+#actions{display:none;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px;pointer-events:auto;max-width:420px}
+#actions.show{display:flex}
+.chip{padding:12px 14px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);background:rgba(6,5,3,.72);border:1px solid rgba(217,173,74,.5);backdrop-filter:blur(8px);text-decoration:none}
+.chip.pri{background:linear-gradient(135deg,#f3d98a,#c9992f);color:#0a0805;border:0;font-weight:700}
+
+#setup{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:24px}
+#setup.show{display:flex}
+#setup .box{max-width:420px;border:1px solid rgba(217,173,74,.4);padding:28px 24px;background:#0a0907}
+#setup h2{font-size:12px;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:14px}
+#setup p,#setup li{font-size:13px;line-height:1.55;color:#cbb98a;margin-bottom:10px}
+#setup ol{padding-left:18px;margin-bottom:16px}
+#setup code{font-size:11px;color:var(--gold2)}
+#setup .btn{margin-top:8px;width:100%}
 </style>
 </head>
 <body>
+
 <div id="menu">
   <svg class="mark" viewBox="0 0 100 100"><circle class="r1" cx="50" cy="50" r="12"/><circle class="r2" cx="50" cy="50" r="26"/><circle class="r3" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="3" style="fill:#f3d98a;stroke:none"/></svg>
   <div class="name">ARUSH</div><div class="rule"></div><div class="tag">Choose how to connect</div>
   <div class="choice">
-    <button class="btn sec" id="bSave">Save contact<small>Opens on your phone</small></button>
-    <button class="btn pri" id="bAR">Enter AR experience<small>Point camera at card front</small></button>
+    <button class="btn sec" id="bSave">Save contact<small>Opens contacts on your phone</small></button>
+    <button class="btn pri" id="bAR">Enter AR experience<small>Requires the physical Arush card</small></button>
   </div>
-  <div class="note">Your camera feed stays on your phone.<br>Nothing is recorded or uploaded.</div>
+  <div class="note">Camera stays on your device. Nothing is recorded.</div>
 </div>
+
 <div id="ar">
-  <video id="cam" playsinline muted autoplay></video>
-  <canvas id="detectCanvas"></canvas>
-  <div class="tint"></div>
-  <canvas id="fx"></canvas>
-  <div id="gate">
-    <div class="frame"><i></i><i></i><i></i><i></i><b></b></div>
-    <div class="hint"><h2>Scanning for card</h2><p>Hold the front of the Arush card<br>inside the frame · hexagon facing camera</p></div>
-    <div class="meter"><span id="meterBar"></span></div>
-  </div>
-  <div id="stage">
-    <div id="cardwrap"><div id="card">
-      <div class="face fr">
-        <svg class="crys" viewBox="0 0 100 100">
-          <g stroke="#d9ad4a" fill="none" stroke-width="1" opacity=".9">
-            <polygon points="50,8 86,29 86,71 50,92 14,71 14,29" opacity=".7"/>
-            <line x1="50" y1="8" x2="50" y2="92" opacity=".35"/><line x1="14" y1="29" x2="86" y2="71" opacity=".35"/><line x1="86" y1="29" x2="14" y2="71" opacity=".35"/>
-            <circle cx="50" cy="50" r="12" opacity=".45"/><circle cx="50" cy="50" r="24" opacity=".22"/>
-          </g>
-          <g fill="#f3d98a"><circle cx="50" cy="8" r="3"/><circle cx="86" cy="29" r="3"/><circle cx="86" cy="71" r="3"/><circle cx="50" cy="92" r="3"/><circle cx="14" cy="71" r="3"/><circle cx="14" cy="29" r="3"/><circle cx="50" cy="50" r="5.5"/></g>
-        </svg>
-        <div class="cname">ARUSH</div><div class="crule"></div><div class="csub">ARUSH INDUSTRIES</div><div class="sheen"></div>
-      </div>
-      <div class="face bk"><div class="cname">CONNECT</div><div class="crule"></div><div class="csub">TAP THE ORBS</div><div class="sheen"></div></div>
-    </div></div>
-    <div id="orbs"></div>
-  </div>
-  <div id="scan"><i></i><i></i><i></i><i></i><b></b><span>CARD DETECTED</span></div>
+  <div id="mindar-container"></div>
   <button class="back" id="bBack">← Exit</button>
-  <div class="hud" id="hud">Drag to orbit · tap the card to flip · tap an orb</div>
-  <div id="sheet"><h3 id="sT"></h3><p id="sV"></p><a class="btn pri" id="sA" href="#"></a><button class="x" id="sX">Close</button></div>
+  <div id="status" class="dim">Point camera at the front of the Arush card</div>
+  <div id="overlayUI">
+    <div id="actions">
+      <button class="chip pri" id="aSave">Save contact</button>
+      <a class="chip" id="aWeb" href="https://arush.lk" target="_blank" rel="noopener">arush.lk</a>
+      <a class="chip" id="aLi" href="https://www.linkedin.com/in/manchana-arush-800098146" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="chip" id="aTel" href="tel:+94713917040">Call</a>
+      <a class="chip" id="aMail" href="mailto:info@arush.lk">Email</a>
+    </div>
+  </div>
 </div>
+
+<div id="setup">
+  <div class="box">
+    <h2>One-time setup required</h2>
+    <p>True card recognition needs a compiled target file from your card design.</p>
+    <ol>
+      <li>Open <code>https://hiukim.github.io/mind-ar-js-doc/tools/compile/</code></li>
+      <li>Upload <code>card-front-target.png</code> (provided)</li>
+      <li>Click compile and download <code>targets.mind</code></li>
+      <li>Upload <code>targets.mind</code> to the same folder as this page on arush.lk</li>
+      <li>Reload this page</li>
+    </ol>
+    <p>Until then, AR cannot lock to your printed card only.</p>
+    <button class="btn pri" id="bSetupClose">Close</button>
+  </div>
+</div>
+
 <script>
-const CFG={name:"Arush",title:"Managing Director",company:"Arush Industries",website:"https://arush.lk",website2:"https://www.materialinsider.com",website3:"https://www.arushindustries.lk",linkedin:"https://www.linkedin.com/in/manchana-arush-800098146",phone:"+94713917040",email:"info@arush.lk",country:"Sri Lanka"};
-const $=s=>document.querySelector(s);
-const ICON={save:'<path d="M12 4v10M7.5 10 12 14.5 16.5 10M5 19h14"/>',web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>',in:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8.5 11v5M8.5 8v.1M12 16v-5M12 13c0-1.6 1-2 2.2-2s2.3.7 2.3 2.4V16"/>',tel:'<path d="M6.5 4h3l1.3 3.6-1.8 1.2a10 10 0 0 0 5.2 5.2l1.2-1.8L19 13.5v3A2.5 2.5 0 0 1 16.5 19 12.5 12.5 0 0 1 5 7.5 2.5 2.5 0 0 1 6.5 4Z"/>',mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'};
-const ITEMS=[{k:"save",label:"Save contact",t:"Save contact",v:CFG.name+" · "+CFG.title,btn:"Add to contacts",act:saveContact},CFG.website&&{k:"web",label:"arush.lk",t:"Website",v:"arush.lk",btn:"Open website",href:CFG.website,ext:1},CFG.website2&&{k:"web",label:"Materials Insider",t:"Materials Insider",v:"materialinsider.com",btn:"Open site",href:CFG.website2,ext:1},CFG.website3&&{k:"web",label:"Arush Industries",t:"Arush Industries",v:"arushindustries.lk",btn:"Open site",href:CFG.website3,ext:1},CFG.linkedin&&{k:"in",label:"LinkedIn",t:"LinkedIn",v:"Connect with Arush",btn:"Open LinkedIn",href:CFG.linkedin,ext:1},CFG.phone&&{k:"tel",label:"Call",t:"Phone",v:CFG.phone,btn:"Call now",href:"tel:"+CFG.phone.replace(/\s/g,"")},CFG.email&&{k:"mail",label:"Email",t:"Email",v:CFG.email,btn:"Write an email",href:"mailto:"+CFG.email}].filter(Boolean);
-function buildVCard(){const L=["BEGIN:VCARD","VERSION:3.0","N:;"+CFG.name+";;;","FN:"+CFG.name,"TITLE:"+CFG.title,"ORG:"+CFG.company];if(CFG.phone)L.push("TEL;TYPE=CELL:"+CFG.phone);if(CFG.email)L.push("EMAIL:"+CFG.email);if(CFG.website)L.push("URL:"+CFG.website);if(CFG.website2)L.push("URL:"+CFG.website2);if(CFG.website3)L.push("URL:"+CFG.website3);if(CFG.linkedin)L.push("URL:"+CFG.linkedin);L.push("ADR:;;;;;;"+CFG.country);L.push("NOTE:Managing Director, Arush Industries. Materials Science Engineer — University of Moratuwa, Sri Lanka.");L.push("END:VCARD");return L.join("\r\n");}
-function saveContact(){const vcf=buildVCard();const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);const isAndroid=/Android/i.test(navigator.userAgent);try{if(isIOS){location.href="data:text/vcard;charset=utf-8,"+encodeURIComponent(vcf);}else if(isAndroid){const blob=new Blob([vcf],{type:"text/x-vcard;charset=utf-8"});const url=URL.createObjectURL(blob);location.href=url;setTimeout(()=>URL.revokeObjectURL(url),8000);}else{const blob=new Blob([vcf],{type:"text/vcard;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Arush.vcf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);}}catch(e){location.href="data:text/vcard;charset=utf-8,"+encodeURIComponent(vcf);}burst(innerWidth/2,innerHeight*.45,50);}
-$("#bSave").onclick=saveContact;
-let stream=null,running=false,detecting=false,t0=0,yaw=0,pitch=-.38,vy=0,gYaw=0,gPit=0,g0=null,dragging=false,flip=0,ready=false,unlocked=false,detectScore=0,detectRAF=0;
-const cam=$("#cam"),fx=$("#fx"),cx=fx.getContext("2d"),orbsEl=$("#orbs"),card=$("#card"),dcv=$("#detectCanvas"),dcx=dcv.getContext("2d",{willReadFrequently:true});
-let W,H,DPR,R,S,CH,ORB=[];
-function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*DPR;fx.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);const cw=Math.min(W*.44,220);CH=cw*85/55;S=cw/220;document.documentElement.style.setProperty("--cw",cw+"px");document.documentElement.style.setProperty("--ch",cw*85/55+"px");R=Math.min(W*.37,230);const c=$("#cardwrap");c.style.left=W/2+"px";c.style.top=H*.46+"px";}
-addEventListener("resize",size);
-function sampleCardPresence(){if(!cam.videoWidth)return 0;const vw=cam.videoWidth,vh=cam.videoHeight;const cw=Math.floor(vw*0.45),ch=Math.floor(cw*1.55);const sx=Math.floor((vw-cw)/2),sy=Math.floor((vh-ch)/2);dcv.width=120;dcv.height=180;dcx.drawImage(cam,sx,sy,cw,ch,0,0,120,180);const data=dcx.getImageData(0,0,120,180).data;let gold=0,dark=0,total=120*180;for(let i=0;i<data.length;i+=4){const r=data[i],g=data[i+1],b=data[i+2];const max=Math.max(r,g,b),min=Math.min(r,g,b);const sat=max===0?0:(max-min)/max;if(r>140&&g>100&&b<140&&r>b+30&&sat>0.25)gold++;if(r<55&&g<55&&b<55)dark++;}const goldR=gold/total,darkR=dark/total;if(goldR>0.012&&darkR>0.25)return Math.min(1,goldR*18+darkR*0.35);if(goldR>0.02)return Math.min(1,goldR*12);return Math.max(0,goldR*8-0.05);}
-function detectLoop(){if(!detecting||unlocked)return;const s=sampleCardPresence();detectScore=detectScore*0.82+s*0.18;const pct=Math.min(100,Math.round(detectScore*120));$("#meterBar").style.width=pct+"%";if(detectScore>0.55){autoUnlock();return;}detectRAF=requestAnimationFrame(detectLoop);}
-function autoUnlock(){if(unlocked)return;unlocked=true;detecting=false;if(detectRAF)cancelAnimationFrame(detectRAF);$("#meterBar").style.width="100%";$("#gate").classList.add("hide");$("#stage").classList.add("show");buildOrbs();start();}
-$("#bAR").onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();}catch(e){}addEventListener("deviceorientation",e=>{if(e.gamma==null)return;if(!g0)g0={g:e.gamma,b:e.beta};gYaw=Math.max(-.6,Math.min(.6,(e.gamma-g0.g)*Math.PI/180*.9));gPit=Math.max(-.4,Math.min(.4,(e.beta-g0.b)*Math.PI/180*.6));});$("#menu").classList.add("hide");$("#ar").classList.add("on");$("#gate").classList.remove("hide");$("#stage").classList.remove("show");unlocked=false;ready=false;detectScore=0;$("#meterBar").style.width="0%";size();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});cam.srcObject=stream;await cam.play();cam.classList.add("live");detecting=true;detectRAF=requestAnimationFrame(detectLoop);}catch(e){$("#hud").textContent="Camera blocked · cannot scan card";}};
-function buildOrbs(){orbsEl.innerHTML="";ORB=ITEMS.map((it,i)=>{const d=document.createElement("button");d.className="orb";d.style.opacity=0;d.innerHTML='<svg viewBox="0 0 24 24">'+ICON[it.k]+'</svg><span class="lab">'+it.label+'</span>';d.addEventListener("pointerdown",e=>e.stopPropagation());d.addEventListener("click",e=>{e.stopPropagation();openSheet(it);const r=d.getBoundingClientRect();burst(r.left+34,r.top+34,28);});orbsEl.appendChild(d);return{el:d,a:i/ITEMS.length*Math.PI*2,it};});}
-function openSheet(it){$("#sT").textContent=it.t;$("#sV").textContent=it.v;const a=$("#sA");a.textContent=it.btn;if(it.act){a.removeAttribute("target");a.href="#";a.onclick=e=>{e.preventDefault();it.act();};}else{a.href=it.href;a.onclick=null;if(it.ext){a.target="_blank";a.rel="noopener";}else a.removeAttribute("target");}$("#sheet").classList.add("open");}
-$("#sX").onclick=()=>$(" #sheet".trim()).classList.remove("open");
-$("#sX").onclick=()=>$("#sheet").classList.remove("open");
-const P=[];function spawn(x,y,vx,vy,l,s){P.push({x,y,vx,vy,l,m:l,s})}function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=1+Math.random()*3.2;spawn(x,y,Math.cos(a)*v,Math.sin(a)*v,50+Math.random()*30,1+Math.random()*2)}}
-function start(){running=true;t0=performance.now();ready=false;$("#scan").classList.add("show");$("#scan").classList.remove("gone");card.style.transform="scale(.001)";setTimeout(()=>{$("#scan").classList.add("gone");ready=true;card.style.transform="rotateY(0)";burst(W/2,H*.46,70);ORB.forEach((o,i)=>setTimeout(()=>{o.el.style.opacity=1},300+i*140));},1400);requestAnimationFrame(loop);}
-function loop(now){if(!running)return;const t=(now-t0)/1000;if(!dragging){vy*=.95;yaw+=vy;}const Y=yaw+gYaw,X=pitch+gPit;cx.clearRect(0,0,W,H);if(Math.random()<.5)spawn(Math.random()*W,H+10,(Math.random()-.5)*.3,-.3-Math.random()*.6,300,.6+Math.random()*1.4);for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.l--;if(p.l<=0){P.splice(i,1);continue}const a=Math.min(1,p.l/p.m*1.6);cx.globalAlpha=a*.85;cx.fillStyle="#f3d98a";cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.283);cx.fill();}cx.globalAlpha=1;if(ready)card.style.transform="rotateY("+(Y*40+flip)+"deg) rotateX("+(-(X+.38)*35)+"deg)";const cxp=W/2,cyp=H*.46,f=900,sy=Math.sin(Y),cyw=Math.cos(Y),sx=Math.sin(X),cxw=Math.cos(X);const rad=R*(ready?1:0.2);ORB.forEach(o=>{const a=o.a+t*.35,x=Math.cos(a)*rad,z=Math.sin(a)*rad,y=Math.sin(a*2+t)*14+(ready?CH*.3:0);let x1=x*cyw+z*sy,z1=-x*sy+z*cyw;let y1=y*cxw-z1*sx,z2=y*sx+z1*cxw;const k=f/(f+z2),px=cxp+x1*k,py=cyp+y1*k;o.el.style.transform="translate("+px+"px,"+py+"px) scale("+(k*S*1.05+.15)+")";o.el.style.zIndex=z2<0?9:3;o.el.querySelector(".lab").style.opacity=Math.max(.25,Math.min(1,1-z2/rad*.6));});requestAnimationFrame(loop);}
-const st=$("#stage");let lx=0,ly=0,moved=0;st.addEventListener("pointerdown",e=>{dragging=true;lx=e.clientX;ly=e.clientY;moved=0;vy=0;st.setPointerCapture(e.pointerId)});st.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.008;vy=dx*.0016;pitch=Math.max(-.9,Math.min(.2,pitch+dy*.004));});st.addEventListener("pointerup",e=>{dragging=false;if(moved<8&&ready){flip+=180;burst(e.clientX,e.clientY,22);}});
-$("#bBack").onclick=()=>{running=false;unlocked=false;detecting=false;if(detectRAF)cancelAnimationFrame(detectRAF);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}cam.classList.remove("live");$("#ar").classList.remove("on");$("#menu").classList.remove("hide");$("#sheet").classList.remove("open");$("#gate").classList.remove("hide");$("#stage").classList.remove("show");$("#scan").classList.remove("show","gone");$("#meterBar").style.width="0%";};
+const CFG = {
+  name: "Arush",
+  title: "Managing Director",
+  company: "Arush Industries",
+  vcfUrl: "Arush.vcf",
+  website: "https://arush.lk",
+  linkedin: "https://www.linkedin.com/in/manchana-arush-800098146",
+  phone: "+94713917040",
+  email: "info@arush.lk",
+  targetSrc: "targets.mind"
+};
+
+const $ = s => document.querySelector(s);
+
+function saveContact(){
+  // Hosted .vcf is the most reliable way to open the system contacts UI
+  const url = CFG.vcfUrl + (CFG.vcfUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+  // Prefer navigation so iOS/Android offer Add Contact
+  window.location.href = url;
+}
+$("#bSave").onclick = saveContact;
+$("#aSave").onclick = saveContact;
+
+let mindar = null, running = false, found = false;
+
+async function targetExists(){
+  try{
+    const r = await fetch(CFG.targetSrc, {method:"HEAD", cache:"no-store"});
+    return r.ok;
+  }catch(e){
+    try{
+      const r2 = await fetch(CFG.targetSrc, {method:"GET", cache:"no-store"});
+      return r2.ok;
+    }catch(e2){ return false; }
+  }
+}
+
+$("#bAR").onclick = async () => {
+  const ok = await targetExists();
+  if(!ok){
+    $("#setup").classList.add("show");
+    return;
+  }
+  $("#menu").classList.add("hide");
+  $("#ar").classList.add("on");
+  $("#status").textContent = "Point camera at the front of the Arush card";
+  $("#status").classList.add("dim");
+  $("#actions").classList.remove("show");
+  found = false;
+  await startMindAR();
+};
+
+$("#bSetupClose").onclick = () => $("#setup").classList.remove("show");
+
+async function startMindAR(){
+  if(running) return;
+  running = true;
+  const container = $("#mindar-container");
+  container.innerHTML = "";
+
+  // MindAR Image Three.js controller
+  const { MindARThree } = window.MINDAR.IMAGE;
+  mindar = new MindARThree({
+    container,
+    imageTargetSrc: CFG.targetSrc,
+    filterMinCF: 0.0001,
+    filterBeta: 0.001,
+    uiLoading: "no",
+    uiScanning: "no",
+    uiError: "no"
+  });
+
+  const { renderer, scene, camera } = mindar;
+  const anchor = mindar.addAnchor(0);
+
+  // Simple gold plane + text-like marker when card is found
+  const geo = new THREE.PlaneGeometry(1, 1.4);
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xd9ad4a,
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.DoubleSide
+  });
+  const plane = new THREE.Mesh(geo, mat);
+  anchor.group.add(plane);
+
+  // ring
+  const ringGeo = new THREE.RingGeometry(0.35, 0.38, 48);
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xf3d98a, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.z = 0.02;
+  anchor.group.add(ring);
+
+  anchor.onTargetFound = () => {
+    found = true;
+    $("#status").textContent = "Card detected · Arush";
+    $("#status").classList.remove("dim");
+    $("#actions").classList.add("show");
+  };
+  anchor.onTargetLost = () => {
+    found = false;
+    $("#status").textContent = "Point camera at the front of the Arush card";
+    $("#status").classList.add("dim");
+    $("#actions").classList.remove("show");
+  };
+
+  try{
+    await mindar.start();
+    renderer.setAnimationLoop(() => renderer.render(scene, camera));
+  }catch(err){
+    console.error(err);
+    $("#status").textContent = "Camera permission needed";
+    running = false;
+  }
+}
+
+async function stopMindAR(){
+  running = false; found = false;
+  try{ if(mindar) await mindar.stop(); }catch(e){}
+  mindar = null;
+  $("#mindar-container").innerHTML = "";
+}
+
+$("#bBack").onclick = async () => {
+  await stopMindAR();
+  $("#ar").classList.remove("on");
+  $("#menu").classList.remove("hide");
+  $("#actions").classList.remove("show");
+};
 </script>
 </body>
 </html>

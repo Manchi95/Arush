@@ -87,6 +87,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #sheet h3{font-size:12.5px;letter-spacing:.4em;padding-left:.4em;color:var(--dim);text-transform:uppercase;font-weight:600}
 #sheet p{margin:12px 0 22px;font-size:21px;letter-spacing:.05em;color:var(--gold2);word-break:break-word;line-height:1.4}
 #sheet .btn{margin:0 auto;width:min(320px,100%)}
+#sH{margin:14px auto 0;max-width:320px;font-size:12px;line-height:1.7;letter-spacing:.06em;color:var(--dim)}
 .x{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;padding:8px}
 #pop,#denied{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);padding:20px;touch-action:auto}
 #pop.open,#denied.open{display:flex}
@@ -136,7 +137,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div id="found">CARD DETECTED</div>
   <button class="back" id="bBack">← Exit</button>
   <div class="hud" id="hud"></div>
-  <div id="sheet"><h3 id="sT"></h3><p id="sV"></p><a class="btn pri" id="sA" href="#"></a><button class="x" id="sX">Close</button></div>
+  <div id="sheet"><h3 id="sT"></h3><p id="sV"></p><a class="btn pri" id="sA" href="#"></a><div id="sH"></div><button class="x" id="sX">Close</button></div>
 </div>
 
 <!-- desktop contact popup -->
@@ -229,7 +230,7 @@ function androidIntentUrl(){
 if(TEST){window.__intent=androidIntentUrl;window.__vcard=vcard;}
 function saveContact(){
   burst(innerWidth/2,innerHeight*.45,60);
-  if(ANDROID){ location.href=androidIntentUrl(); return; }
+  if(ANDROID){ const f=document.createElement("a");f.href="arush.vcf";f.rel="noopener";document.body.appendChild(f);f.click();f.remove(); return; }
   // iPhone / others: the contact card sits inside the link itself, so no server file is needed
   const a=document.createElement("a");a.href="data:text/vcard;charset=utf-8,"+encodeURIComponent(vcard());a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
@@ -395,6 +396,7 @@ function openSheet(it){
   $("#sT").textContent=it.t;$("#sV").textContent=it.v;const a=$("#sA");a.textContent=it.btn;
   if(it.act){a.removeAttribute("target");a.href="#";a.onclick=e=>{e.preventDefault();it.act();};}
   else{a.href=it.href;a.onclick=null;if(it.ext){a.target="_blank";a.rel="noopener";}else a.removeAttribute("target");}
+  $("#sH").textContent=(it.act&&!IS_DESKTOP)?"Your phone will offer a small contact file. Tap Open, then Save.":"";
   $("#sheet").classList.add("open");
 }
 $("#sX").onclick=()=>$("#sheet").classList.remove("open");

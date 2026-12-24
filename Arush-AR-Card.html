@@ -133,14 +133,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
    ============================================================ */
 const CFG = {
   name:     "Arush",
+  title:    "Managing Director",
+  company:  "Arush Industries",
   website:  "https://arush.lk",
-  linkedin: "",          // e.g. "https://www.linkedin.com/in/your-handle"
-  phone:    "",          // e.g. "+94771234567"
-  email:    "",          // e.g. "you@example.com"
+  website2: "https://www.materialinsider.com",
+  website3: "https://www.arushindustries.lk",
+  linkedin: "https://www.linkedin.com/in/manchana-arush-800098146",
+  phone:    "+94713917040",
+  email:    "info@arush.lk",
   country:  "Sri Lanka"
 };
-/* demo values for screenshots only: open the page with ?demo */
-if (location.search.includes("demo")) Object.assign(CFG,{linkedin:"https://www.linkedin.com/in/demo",phone:"+94770000000",email:"hello@example.com"});
 
 const $=s=>document.querySelector(s);
 const ICON={
@@ -151,23 +153,36 @@ const ICON={
  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'
 };
 const ITEMS=[
- {k:"save",label:"Save contact",t:"Save contact",v:CFG.name,btn:"Add to contacts",act:saveContact},
- CFG.website&&{k:"web",label:"Website",t:"Website",v:CFG.website.replace(/^https?:\/\//,""),btn:"Open website",href:CFG.website,ext:1},
- CFG.linkedin&&{k:"in",label:"LinkedIn",t:"LinkedIn",v:"Connect with me",btn:"Open LinkedIn",href:CFG.linkedin,ext:1},
+ {k:"save",label:"Save contact",t:"Save contact",v:CFG.name+" · "+CFG.title,btn:"Add to contacts",act:saveContact},
+ CFG.website&&{k:"web",label:"Website",t:"Website",v:"arush.lk",btn:"Open website",href:CFG.website,ext:1},
+ CFG.website2&&{k:"web",label:"Materials Insider",t:"Materials Insider",v:"materialinsider.com",btn:"Open site",href:CFG.website2,ext:1},
+ CFG.website3&&{k:"web",label:"Arush Industries",t:"Arush Industries",v:"arushindustries.lk",btn:"Open site",href:CFG.website3,ext:1},
+ CFG.linkedin&&{k:"in",label:"LinkedIn",t:"LinkedIn",v:"Connect with Arush",btn:"Open LinkedIn",href:CFG.linkedin,ext:1},
  CFG.phone&&{k:"tel",label:"Call",t:"Phone",v:CFG.phone,btn:"Call now",href:"tel:"+CFG.phone.replace(/\s/g,"")},
  CFG.email&&{k:"mail",label:"Email",t:"Email",v:CFG.email,btn:"Write an email",href:"mailto:"+CFG.email}
 ].filter(Boolean);
 
 /* ---------- vCard (works offline, nothing is fetched) ---------- */
 function saveContact(){
-  const L=["BEGIN:VCARD","VERSION:3.0","N:;"+CFG.name+";;;","FN:"+CFG.name];
-  if(CFG.phone)L.push("TEL;TYPE=CELL:"+CFG.phone);
-  if(CFG.email)L.push("EMAIL:"+CFG.email);
-  if(CFG.website)L.push("URL:"+CFG.website);
-  if(CFG.linkedin)L.push("URL:"+CFG.linkedin);
-  L.push("ADR:;;;;;;"+CFG.country,"END:VCARD");
+  const L=[
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:;"+CFG.name+";;;",
+    "FN:"+CFG.name,
+    "TITLE:"+CFG.title,
+    "ORG:"+CFG.company
+  ];
+  if(CFG.phone) L.push("TEL;TYPE=CELL:"+CFG.phone);
+  if(CFG.email) L.push("EMAIL:"+CFG.email);
+  if(CFG.website) L.push("URL:"+CFG.website);
+  if(CFG.website2) L.push("URL:"+CFG.website2);
+  if(CFG.website3) L.push("URL:"+CFG.website3);
+  if(CFG.linkedin) L.push("URL:"+CFG.linkedin);
+  L.push("ADR:;;;;;;"+CFG.country);
+  L.push("NOTE:Managing Director, Arush Industries. Materials Science Engineer - University of Moratuwa.");
+  L.push("END:VCARD");
   const b=new Blob([L.join("\r\n")],{type:"text/vcard"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="arush.vcf";
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Arush.vcf";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   burst(innerWidth/2,innerHeight*.45,60);
 }

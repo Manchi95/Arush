@@ -6,7 +6,6 @@
 <title>ARUSH · AR Card</title>
 <meta name="theme-color" content="#050505">
 <meta name="description" content="Arush — Managing Director, Arush Industries. Official AR business card.">
-<!-- Combined MindAR + Three build (required) -->
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"></script>
 <style>
 :root{--gold:#d9ad4a;--gold2:#f3d98a;--dim:#8a7a52}
@@ -114,7 +113,12 @@ button,a.chip{font:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 <script>
 const CFG = {
-  targetSrc: "targets.mind"
+  targetSrc: "targets.mind",
+  name: "Arush",
+  phone: "+94713917040",
+  email: "info@arush.lk",
+  company: "Arush Industries",
+  title: "Managing Director"
 };
 
 const VCARD = `BEGIN:VCARD
@@ -140,9 +144,29 @@ function setStatus(text, mode){
   statusEl.className = "msg" + (mode === "ok" ? " ok" : mode === "dim" ? " dim" : "");
 }
 
+/* Save contact: Android Intent (native Add Contact) / iOS data vCard */
 function saveContact(){
-  // Opens native Add Contact screen (Save tap only — no file download)
-  location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isAndroid) {
+    // Opens native Add Contact screen — user only taps Save (no .vcf download)
+    const intent =
+      "intent://#Intent;" +
+      "action=android.intent.action.INSERT;" +
+      "type=vnd.android.cursor.dir/contact;" +
+      "S.name=" + encodeURIComponent(CFG.name) + ";" +
+      "S.phone=" + encodeURIComponent(CFG.phone) + ";" +
+      "S.email=" + encodeURIComponent(CFG.email) + ";" +
+      "S.company=" + encodeURIComponent(CFG.company) + ";" +
+      "S.job_title=" + encodeURIComponent(CFG.title) + ";" +
+      "end";
+    window.location.href = intent;
+    return;
+  }
+
+  // iPhone / others: open Add Contact sheet via vCard data URI
+  window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCARD);
 }
 $("#bSave").onclick = saveContact;
 $("#aSave").onclick = saveContact;
@@ -214,7 +238,6 @@ async function startAR(){
     const { renderer, scene, camera } = mindarThree;
     const anchor = mindarThree.addAnchor(0);
 
-    // Visible gold frame locked to the physical card
     if(THREE){
       const group = anchor.group;
       const border = new THREE.Mesh(

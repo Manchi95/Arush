@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<title>Arush</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Marcellus&display=swap">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#05070b;color:#f4f7fb;font-family:'Space Grotesk',sans-serif}
+*{-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;transform-origin:0 0}
+#head{position:absolute;left:0;right:0;text-align:center;opacity:0}
+h1{margin:0;font:400 36px Marcellus,serif;letter-spacing:.32em;padding-left:.32em;color:#d4af37}
+#hint{margin-top:8px;font-size:14px}
+svg.model{position:absolute;overflow:visible;transform-origin:50% 47.3%}
+.shape{cursor:pointer;outline:none;-webkit-touch-callout:none}
+.shape:focus-visible .top{stroke:#fff}
+#wins{position:absolute;left:0;top:0;perspective:900px;pointer-events:none}
+.win{position:absolute;transform-style:preserve-3d;pointer-events:auto}
+.win>*{position:absolute;inset:0;border-radius:14px;box-sizing:border-box}
+.slab{background:#7a611c}
+.face,.back{background:#05070b;border:1px solid #d4af37;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.face{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 12px;overflow:hidden;color:#f4f7fb;text-decoration:none;text-align:left;font:inherit;outline:none}
+.face:focus-visible{outline:2px solid #d4af37}
+.head{font-size:13px;line-height:1.25;color:#d4af37}
+.sub{font-size:11px;line-height:1.25}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:#d4af37}
+.back{display:flex;align-items:center;justify-content:center;border-width:2px;transform:translateZ(-10px) rotateY(180deg)}
+.desktop h1{font-size:40px}
+.desktop .head{font-size:14px}
+.desktop .sub{font-size:12px}
+canvas{position:fixed;left:0;top:0;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="view">
+  <div id="stage">
+    <div id="head"><h1>ARUSH</h1><div id="hint"></div></div>
+    <svg class="model" viewBox="-195 -145 390 370" role="group" aria-label="Rotating stack of hexagon layers"></svg>
+    <div id="wins"></div>
+  </div>
+</main>
+<canvas aria-hidden="true"></canvas>
+<script>
+(function () {
+  var DATA = {
+    edu: [['BSc (Hons) Materials Science and Engineering','University of Moratuwa, 2015–2020'],['Diploma in Psychological Counselling','Damrivi Foundation, 2025–2026'],['Lean Six Sigma Black Belt','Sigma Xcelerate, 2026–2027']],
+    work: [['Assistant Manager','Quality Assurance'],['Quality systems','Continuous improvement'],['Process capability','Operational excellence']],
+    proj: [['Metal crack detector','Portable, Arduino based'],['Porosity identifier','Carbon fibre, ultrasonic'],['Solder recycling','About 90% pure tin recovered'],['Resin bubble reduction','Traced to moisture'],['Cap inserting machine','Semi-automated']],
+    web: [['arush.lk','My website','https://arush.lk/'],['Materials Insider','Learn materials science','https://www.materialinsider.com/'],['LinkedIn','Connect with me','https://www.linkedin.com/in/manchana-arush-800098146'],['Curriculum vitae','Open the PDF','https://arush.lk/Arush-CV.pdf'],['Research paper','Perovskite solar cells','https://dl.lib.uom.lk/items/73d28a28-b59b-43d4-bfe5-b4a5ad237768']]
+  };
+  var GOLD = '#d4af37', SILVER = '#c9ced6', F = (1 + Math.sqrt(5)) / 2, H = [6,6,2,6,0,7], R = 100;
+  var LAYERS = [['edu','Education',150,GOLD,0.08],['work','Work',62,SILVER,0.12],['proj','Projects',-18,SILVER,0.2],['web','Websites',-92,GOLD,1]];
+  var NS = 'http://www.w3.org/2000/svg';
+  var view = document.getElementById('view'), stage = document.getElementById('stage'), head = document.getElementById('head');
+  var hint = document.getElementById('hint'), svg = document.querySelector('svg.model'), wins = document.getElementById('wins');
+  var cv = document.querySelector('canvas'), g = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var L = {}, intro = 0, angle = 0, swipe = 0, gyro = 0, alpha0 = null, drag = null, asked = false, askedFull = false;
+  var open = [], openKey = '', sparks = [], last = 0, cy = {};
+  var motes = [];
+  for (var i = 0; i < 70; i++) motes.push({a: Math.random() * 6.283, r: 95 + Math.random() * 75, y: -130 + Math.random() * 300, s: 0.6 + Math.random() * 1.4, v: 0.00008 + Math.random() * 0.00025, f: Math.random() * 6.283});
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  var shapes = {};
+  LAYERS.forEach(function (l) {
+    var key = l[0], c = l[3];
+    var group = el('g', {'class': 'shape', tabindex: '0', role: 'button', 'aria-label': l[1]}, svg);
+    shapes[key] = {
+      low: el('polygon', {fill: 'none', stroke: c, 'stroke-width': 2, opacity: 0.45}, group),
+      sides: el('path', {stroke: c, 'stroke-width': 2, opacity: 0.45}, group),
+      top: el('polygon', {'class': 'top', fill: c, 'fill-opacity': l[4], stroke: c, 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, group),
+      dots: key === 'edu' ? el('path', {fill: GOLD}, group) : null,
+      hit: el('polygon', {fill: '#fff', 'fill-opacity': 0}, group),
+      label: el('text', {x: 114, y: l[2] + 4, fill: c, 'font-size': 13, 'letter-spacing': 1}, group)
+    };
+    shapes[key].label.textContent = l[1].toUpperCase();
+    group.addEventListener('click', function () { show(key); });
+    group.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(key); } });
+  });
+
+  function layout() {
+    var w = view.clientWidth, h = view.clientHeight;
+    var desktop = mouse.matches && w >= 900;
+    document.body.className = desktop ? 'desktop' : 'mobile';
+    var s, W, HH, k, sx, sy;
+    if (desktop) {
+      s = Math.min(h / 800, w / 1300); W = w / s; HH = 800; k = 700 / 390;
+      var cx = W / 2, left = cx - 480, right = cx + 370;
+      sx = cx - 195 * k; sy = 130;
+      L = {ww: 230, wh: 84, s5: [[left,230],[right,230],[left,380],[right,380],[left,530]], s3: [[left,260],[right,260],[left,450]]};
+    } else {
+      s = Math.min(w / 390, h / 844); W = 390; HH = 844; k = 358 / 390; sx = 16; sy = 250;
+      L = {ww: 156, wh: 100, s5: [[24,146],[210,146],[24,578],[210,578],[117,686]], s3: [[24,146],[210,146],[117,600]]};
+    }
+    L.desktop = desktop; L.W = W; L.H = HH; L.k = k; L.sx = sx; L.sy = sy; L.s = s;
+    L.ox = (w - W * s) / 2; L.oy = (h - HH * s) / 2;
+    stage.style.width = W + 'px'; stage.style.height = HH + 'px';
+    stage.style.left = L.ox + 'px'; stage.style.top = L.oy + 'px';
+    stage.style.transform = 'scale(' + s + ')';
+    head.style.top = (desktop ? 36 : 60) + 'px';
+    hint.textContent = desktop ? 'Click a shape · click anywhere for full screen' : 'Tap a shape · swipe or turn your phone';
+    svg.style.left = sx + 'px'; svg.style.top = sy + 'px';
+    svg.setAttribute('width', 390 * k); svg.setAttribute('height', 370 * k);
+    wins.style.width = W + 'px'; wins.style.height = HH + 'px';
+    var d = window.devicePixelRatio || 1;
+    cv.width = w * d; cv.height = h * d; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    g.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  function show(key) {
+    if (intro < 4900) return;
+    open.forEach(function (o) { o.node.remove(); });
+    openKey = key;
+    open = DATA[key].map(function (d, i) {
+      var node = document.createElement('div');
+      node.className = 'win';
+      var o = {node: node, t: -i * 110, i: i};
+      [8,6,4,2].forEach(function (z) {
+        var slab = document.createElement('div');
+        slab.className = 'slab'; slab.style.transform = 'translateZ(-' + z + 'px)';
+        node.appendChild(slab);
+      });
+      var back = document.createElement('div');
+      back.className = 'back'; back.setAttribute('aria-hidden', 'true');
+      back.innerHTML = '<svg width="50" height="50" viewBox="-30 -30 60 60" fill="none" stroke="#d4af37" stroke-width="2"><polygon points="26,0 13,22.5 -13,22.5 -26,0 -13,-22.5 13,-22.5"/><polygon points="16,0 8,13.9 -8,13.9 -16,0 -8,-13.9 8,-13.9" stroke="#c9ced6"/></svg>';
+      var face = document.createElement(d[2] ? 'a' : 'button');
+      face.className = 'face';
+      if (d[2]) { face.href = d[2]; face.target = '_blank'; face.rel = 'noopener'; } else face.type = 'button';
+      ['head','sub'].forEach(function (cls, j) {
+        var span = document.createElement('span'); span.className = cls; span.textContent = d[j]; face.appendChild(span);
+      });
+      o.bar = document.createElement('span'); o.bar.className = 'bar'; face.appendChild(o.bar);
+      function keep() { o.t = Math.min(o.t, 450); }
+      face.addEventListener('click', keep); back.addEventListener('click', keep);
+      node.appendChild(back); node.appendChild(face);
+      node.style.visibility = 'hidden';
+      wins.appendChild(node);
+      return o;
+    });
+  }
+
+  function spray(x, y, n, speed) {
+    if (still.matches) return;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283, v = 0.05 + Math.random() * speed;
+      sparks.push({x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.07, s: 0.6 + Math.random() * 1.9, life: 700 + Math.random() * 900});
+    }
+  }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  function frame(now) {
+    var dt = last ? Math.min(50, now - last) : 16; last = now;
+    var before = intro;
+    intro = still.matches ? 20000 : Math.min(20000, intro + dt);
+    if (!still.matches && intro > 2200) angle += dt * 0.00025 * clamp((intro - 2200) / 1600);
+    var out = 1 - Math.pow(1 - clamp(intro / 2200), 3);
+    var t = clamp((intro - 2200) / 1600), u = t * t * (3 - 2 * t);
+    var b = clamp((intro - 4200) / 700);
+    var sep = 1 + 2.7 * Math.pow(b - 1, 3) + 1.7 * Math.pow(b - 1, 2);
+    var ui = clamp((intro - 4700) / 600);
+    var yaw = (swipe + gyro) * ui, a = angle - yaw, q = 1 - 0.54 * u;
+    head.style.opacity = ui;
+    svg.style.transform = 'scale(' + (1 + 5 * (1 - out)) + ')';
+
+    function ring(rs, y) { return rs.map(function (r, k) { return [r * Math.cos(k * Math.PI / 3 + a), y + r * q * Math.sin(k * Math.PI / 3 + a)]; }); }
+    function str(p) { return p.map(function (v) { return v[0].toFixed(1) + ',' + v[1].toFixed(1); }).join(' '); }
+    function six(r) { return [r,r,r,r,r,r]; }
+    var radii = {edu: six(R), work: six(R / F), proj: six(R / F / F), web: H.map(function (v) { return R / F / F * v / 7 * (1 + 0.25 * b); })};
+    var hits = {edu: R, work: R / F, proj: 44, web: 44};
+    LAYERS.forEach(function (l, i) {
+      var key = l[0], joined = 30 - i * 9 * u, y = joined + (l[2] - joined) * sep, s = shapes[key];
+      cy[key] = y;
+      var top = ring(radii[key], y), low = ring(radii[key], y + 10 * u);
+      s.top.setAttribute('points', str(top)); s.low.setAttribute('points', str(low));
+      s.hit.setAttribute('points', str(ring(six(hits[key]), y)));
+      s.sides.setAttribute('d', top.map(function (p, j) { return 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + 'L' + low[j][0].toFixed(1) + ' ' + low[j][1].toFixed(1); }).join(''));
+      s.label.style.opacity = ui;
+      if (s.dots) {
+        s.dots.setAttribute('d', ring(six(R), y).map(function (p) { return 'M' + (p[0] - 6).toFixed(1) + ' ' + p[1].toFixed(1) + 'a6 6 0 1 0 12 0a6 6 0 1 0 -12 0'; }).join(''));
+        s.dots.style.opacity = 1 - b;
+      }
+    });
+
+    var ccx = L.sx + 195 * L.k, ccy = L.sy + 175 * L.k;
+    if (before < 4200 && intro >= 4200 && !still.matches) spray(L.ox + ccx * L.s, L.oy + ccy * L.s, 260, 0.55);
+
+    open = open.filter(function (o) {
+      o.t += dt;
+      if (o.t > 8900) { o.node.remove(); return false; }
+      if (o.t < 0) return true;
+      var p = clamp(o.t / 450);
+      if (o.t > 8450) p = clamp(1 - (o.t - 8450) / 450);
+      if (still.matches) p = 1;
+      var e = 1 - Math.pow(1 - p, 3);
+      var slot = (DATA[openKey].length > 3 ? L.s5 : L.s3)[o.i];
+      var mx = L.W / 2, my = L.H / 2;
+      var px = slot[0] + L.ww / 2 - mx, py = slot[1] + L.wh / 2 - my;
+      var fx = L.sx + 195 * L.k - mx, fy = L.sy + (cy[openKey] + 145) * L.k - my;
+      var x = fx + (px - fx) * e, y = fy + (py - fy) * e, z0 = 30 * e;
+      var rx = x * Math.cos(yaw) + z0 * Math.sin(yaw), z = -x * Math.sin(yaw) + z0 * Math.cos(yaw);
+      var face = yaw + (px < -20 ? 0.18 : px > 20 ? -0.18 : 0);
+      var st = o.node.style;
+      st.visibility = 'visible';
+      st.width = L.ww + 'px'; st.height = L.wh + 'px';
+      st.left = (mx - L.ww / 2) + 'px'; st.top = (my - L.wh / 2) + 'px';
+      st.zIndex = Math.round(z + 1000);
+      st.transform = 'translate3d(' + rx + 'px,' + y + 'px,' + z + 'px) rotateY(' + face + 'rad) rotateX(0.08rad) scale(' + Math.max(0.04, e) + ')';
+      o.bar.style.width = Math.max(0, Math.min(100, (8450 - o.t) / 80)) + '%';
+      return true;
+    });
+
+    g.clearRect(0, 0, view.clientWidth, view.clientHeight);
+    g.fillStyle = '#e6c65c';
+    function dot(x, y, r, o) { g.globalAlpha = Math.max(0, o); g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); }
+    var shown = clamp((intro - 4200) / 900);
+    if (shown > 0) motes.forEach(function (m) {
+      if (!still.matches) { m.a += m.v * dt; m.f += dt * 0.002; }
+      var ma = m.a - yaw;
+      dot(L.ox + (ccx + Math.cos(ma) * m.r * L.k) * L.s, L.oy + (L.sy + 145 * L.k + (m.y + Math.sin(ma) * m.r * 0.2) * L.k) * L.s, m.s * L.s, shown * (0.35 + 0.35 * Math.sin(m.f)));
+    });
+    sparks = sparks.filter(function (p) { return p.life > 0; });
+    sparks.forEach(function (p) {
+      p.life -= dt; p.vy += 0.00035 * dt; p.vx *= 0.97; p.vy *= 0.98; p.x += p.vx * dt; p.y += p.vy * dt;
+      dot(p.x, p.y, p.s, p.life / 1100);
+    });
+    g.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  view.addEventListener('pointerdown', function (e) {
+    var root = document.documentElement;
+    if (L.desktop && e.pointerType === 'mouse' && !askedFull && !document.fullscreenElement && root.requestFullscreen) {
+      askedFull = true;
+      root.requestFullscreen().catch(function () {});
+    }
+    if (e.target.closest('.shape, .win') || intro < 4900) return;
+    spray(e.clientX, e.clientY, 70, 0.35);
+    if (!L.desktop) drag = e.clientX;
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (drag === null) return;
+    swipe += (e.clientX - drag) * 0.012; drag = e.clientX;
+  });
+  function onTilt(e) {
+    if (e.alpha === null || L.desktop) return;
+    if (alpha0 === null) alpha0 = e.alpha;
+    gyro = (e.alpha - alpha0) * Math.PI / 180;
+  }
+  window.addEventListener('pointerup', function () {
+    drag = null;
+    var D = window.DeviceOrientationEvent;
+    if (!L.desktop && !asked && D && D.requestPermission) { asked = true; D.requestPermission().catch(function () {}); }
+  });
+  window.addEventListener('pointercancel', function () { drag = null; });
+  window.addEventListener('deviceorientation', onTilt);
+  window.addEventListener('resize', layout);
+  layout();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

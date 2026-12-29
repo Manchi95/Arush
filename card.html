@@ -59,7 +59,7 @@ canvas{position:fixed;left:0;top:0;pointer-events:none}
   var cv = document.querySelector('canvas'), g = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var L = {}, intro = 0, angle = 0, swipe = 0, gyro = 0, alpha0 = null, drag = null, asked = false, askedFull = false;
+  var L = {}, intro = 0, angle = 0, swipe = 0, gyro = 0, alpha0 = null, drag = null, asked = false;
   var open = [], openKey = '', sparks = [], last = 0, cy = {};
   var motes = [];
   for (var i = 0; i < 70; i++) motes.push({a: Math.random() * 6.283, r: 95 + Math.random() * 75, y: -130 + Math.random() * 300, s: 0.6 + Math.random() * 1.4, v: 0.00008 + Math.random() * 0.00025, f: Math.random() * 6.283});
@@ -107,7 +107,7 @@ canvas{position:fixed;left:0;top:0;pointer-events:none}
     stage.style.left = L.ox + 'px'; stage.style.top = L.oy + 'px';
     stage.style.transform = 'scale(' + s + ')';
     head.style.top = (desktop ? 36 : 60) + 'px';
-    hint.textContent = desktop ? 'Click a shape · click anywhere for full screen' : 'Tap a shape · swipe or turn your phone';
+    hint.textContent = desktop ? 'Click a shape' : 'Tap a shape · swipe or turn your phone';
     svg.style.left = sx + 'px'; svg.style.top = sy + 'px';
     svg.setAttribute('width', 390 * k); svg.setAttribute('height', 370 * k);
     wins.style.width = W + 'px'; wins.style.height = HH + 'px';
@@ -237,11 +237,6 @@ canvas{position:fixed;left:0;top:0;pointer-events:none}
   }
 
   view.addEventListener('pointerdown', function (e) {
-    var root = document.documentElement;
-    if (L.desktop && e.pointerType === 'mouse' && !askedFull && !document.fullscreenElement && root.requestFullscreen) {
-      askedFull = true;
-      root.requestFullscreen().catch(function () {});
-    }
     if (e.target.closest('.shape, .win') || intro < 4900) return;
     spray(e.clientX, e.clientY, 70, 0.35);
     if (!L.desktop) drag = e.clientX;

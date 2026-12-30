@@ -49,6 +49,11 @@ canvas{position:fixed;left:0;top:0;pointer-events:none}
 #found i{width:10px;height:10px;border-radius:50%;border:1px solid #d4af37}
 #found i.on{background:#d4af37}
 .btn[hidden]{display:none}
+#exit{position:fixed;z-index:6;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:none;padding:9px 22px;font-size:14px}
+.scan #exit,.ar #exit{display:block}
+html[data-desk] #exit{display:none}
+html[data-desk] #cam{transform:scaleX(-1)}
+html[data-desk] #frameBox{width:min(56vw,100vh,820px)}
 </style>
 </head>
 <body>
@@ -67,6 +72,7 @@ canvas{position:fixed;left:0;top:0;pointer-events:none}
   <p id="gateText" role="status"></p>
   <button type="button" class="btn main" id="openCam" hidden>Open camera</button>
 </section>
+<button type="button" class="btn" id="exit">Exit</button>
 <section id="scan" class="panel">
   <p id="scanText" role="status">Fit the front of the card inside the frame</p>
   <div><div id="frameBox"></div><div id="found" aria-label="Dots found"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -283,8 +289,9 @@ var HexScan = (function () {
 </script>
 <script>
 (function () {
-  /* my details are stored encrypted; the key is only in the QR code on the card */
-  var DATA = null;
+  /* phones get the key from the QR code on the card; computers use the copy below after the card scan.
+     Because that copy is here, the encryption only hides the details from a casual look. */
+  var DATA = null, SPARE = 'gnI-Fzav9z8_HJfa3fsExQ';
   var LOCKED = {iv: 'Ybp0qIonP/iknYRk', box: 'eItlSOLtzcexviVrv8OU6oRM2knenHHNowtNtjKHizQ5hvYUVyVkRqycnf0hJe/Q2uD/spGx8cPUH3z8ZWoAoOxRkwK4QU16uLVfr3plSne0b2TOrFqdYpOLFM49CL/NMloWBjtpqfroFn5NN85mWZzhWr6WZ7LPLVGexnyJpCLxvwEZqpsimVy9HNLwvwF1WxJsCNoMJw9qGOStGzwpG8EJU+HL9UEZ8ZM3HV2UO7OCih5Df6b9V3DfrLPl1qGb88ZCwpFSyn8mptUIFmxatoBXCoWHPasbMAcCqML2He2Wtq366OnHZPxZedEsxyT1I4l0T1K9NNXpE6EXOu3L31k+GzKUG2q51OqZbg9xY7YSJQDiQRql6EVB3ndZ//GcFyJ4oDQKfiSn/uM6xgIE/hpWRlmcjbx7SoGHBmHA+IQIn796LvR3E0tLBCsL07FtkTJVqeh5uS58pgELW9iUjN0bXXLkOdNxUNUlK8S0cNHqJIAo/TyIv4IobS5lVg/quvsDqLICOgBQC0kpRvPPYpgOisKRSPvH1g943nqpSnAxN2PtRVwLKQnljvfKsVZcFaz/vjcrX+RuPBzJa8qR4zd7ZdmA+71vW6dbXKBYCJ4g/zYQHC9WFmiLmigl5tYkYPTcFNhuCNpGe8Zesxe2bcXP7LXMxXMWQ9nPwBg2DcdMDyQtLEcE/czw/6hfk34vib6hXPulgu494KaV+8lKEUJvZQ9IRB5+evulzeN8uBkUBARtIJEzg7dTscNp3xfm1cX4uoJQd4J+2vB6HV+q52jnuckxLZYKNTXPsjMmeOmerA+vwAUJb8Ci0iZW06owPQoOHbAMnHrT6Y1gSxYFpFPw+82jWV0o05RxtRf0Uv7XeenIzLkBXUlHXK7Mit3XNZS48zRa6Dih5zP7yvsL0g06ZDTON4sMexDCpe0ZJgfwmLLoVe7X3BEjUyX79c4en972Apqqm/b/+/d9trbgW/tjoPup3UVoiLH+fOQe3Bk+OMN/c3JZJtDhO+F1QOU7qkxPHqG0jxvVJeGUsJWmv80A4zfxcGvRgFqZNFUFeKkMMiAdSl9Z5Gc7RJy/QrprJd3LTmaCKxedLj+g/3SsZY9Fuw1AGI7B3kz2n2uPvf0ow2DgSxJ2PaLDSVSfRB6e56KRK8ag+g6nv8jwXnhYPE9Ar+soTQfq1FiibHXRj4wDMlS1FNACDMWtJfMbLbRYhcRHk8YmWVS+DTsT8RnfBjpyGncTZRxG76jFBYYbERQTDHqEDxpD7jzPthf6AIaQd7xqTDYyVU0XMNfYl2RmjxUlz/AfOXVZLp9FtQmCxTjvWM/Fz+1SsvtWBHUZMNV5EqNa6RrOl7SkjgqUdsUGF+Ro+XnBup0Z4e88TiIxzf4lYPOQeDgCSZ4WFbrisj0P3k007XZvnBGqBzWHDACnkkgiDbq9vynW3LcUVUVBZIqOgpPY5hJW6yYnVAVpk2Lq3pOmR0i37LAlFzLBZHUFzrzdrp3hKhMOXI+CjwJPBPndIYxIK7z2Wby/ZYx17G/I2Vdo/TPhP9NmmiyjGkIPnfTlAewhIlztSLrYErDDANdPSzt8cNk7KGEXNPceFV0M9fCUelzakhmrtz1isD/4XCU851HE5EN989wrPVytxxFUCnRPVAeLgnB4e78R9TjfaTdnskwlLO41GJ61dWLBDJj9shkDgqjChgEz912tmHMCrpZlSPzFNdthJ2lTgYAl3h9oeF/taaQ='};
   var GOLD = '#d4af37', SILVER = '#c9ced6', F = (1 + Math.sqrt(5)) / 2, H = [6,6,2,6,0,7], R = 100;
   var LAYERS = [['edu','Education',150,GOLD,0.08],['work','Work',62,SILVER,0.12],['proj','Projects',-18,SILVER,0.2],['web','Websites',-92,GOLD,1]];
@@ -412,7 +419,7 @@ var HexScan = (function () {
     stopCamera(); closePopups(); setMode('gate');
     gateText.textContent = err && err.name === 'NotAllowedError'
       ? 'Camera access was not allowed. Allow it in your browser settings, then try again.'
-      : 'The camera could not be opened here. Try again in Safari or Chrome.';
+      : 'The camera could not be opened. Check that this device has a camera and that no other app is using it.';
     document.getElementById('openCam').textContent = 'Try again';
   }
   function openCamera() {
@@ -427,6 +434,14 @@ var HexScan = (function () {
     }).catch(cameraFailed);
   }
   document.getElementById('openCam').addEventListener('click', openCamera);
+  /* a page opened from a QR code cannot close its own tab, so Exit ends the session and clears the screen */
+  document.getElementById('exit').addEventListener('click', function () {
+    stopCamera(); closePopups(); sparks = []; lock = pts = null; intro = 0; run++;
+    setMode('gate');
+    gateText.textContent = 'Thank you for visiting. You can close this tab now.';
+    document.getElementById('openCam').textContent = 'Open camera again';
+    window.close();
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden || !stream) return;
     var t = stream.getVideoTracks()[0];
@@ -458,6 +473,7 @@ var HexScan = (function () {
 
   function take(found, now) {
     if (mode !== 'scan' && mode !== 'ar') return;
+    if (mode === 'scan' && !stream) return;
     if (found) {
       var next = HexScan.UNIT.map(function (u) { return HexScan.apply(found.H, u[0], u[1]); });
       var moved = pts ? Math.hypot(next[0][0] - pts[0][0], next[0][1] - pts[0][1]) : 0;
@@ -473,7 +489,11 @@ var HexScan = (function () {
       scanText.textContent = found ? 'Hold still…' : now - scanFrom > 12000
         ? 'Try more light, avoid glare and hold the card flat and level.'
         : 'Fit the front of the card inside the frame';
-      if (hits >= 3) {
+      if (hits >= 3 && mouse.matches) {
+        stopCamera(); run++; lock = pts = null; intro = 0; angle = 0;
+        try { localStorage.setItem('arushCardSeen', '1'); } catch (err) {}
+        setMode('plain'); layout();
+      } else if (hits >= 3) {
         setMode('ar'); intro = 3600; angle = 0; swipe = 0; gyro = 0; layout();
         if (navigator.vibrate) navigator.vibrate(40);
       }
@@ -646,7 +666,7 @@ var HexScan = (function () {
   /* nothing is shown until the key from the card's QR opens the details */
   function bytes(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
   function unlock() {
-    var m = location.hash.match(/[#&]k=([\w-]{22})/);
+    var m = mouse.matches ? [0, SPARE] : location.hash.match(/[#&]k=([\w-]{22})/);
     if (!m || !window.crypto || !crypto.subtle) return Promise.reject();
     var raw = bytes(m[1].replace(/-/g, '+').replace(/_/g, '/') + '==');
     return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (key) {
@@ -654,13 +674,18 @@ var HexScan = (function () {
     }).then(function (plain) { return JSON.parse(new TextDecoder().decode(plain)); });
   }
   window.addEventListener('hashchange', function () { location.reload(); });
+  if (mouse.matches) document.documentElement.setAttribute('data-desk', '');
   setMode('gate');
   layout();
   requestAnimationFrame(frame);
   unlock().then(function (got) {
     DATA = got.d;
-    if (mouse.matches) { setMode('plain'); intro = 0; layout(); return; }
-    gateText.textContent = 'Open your camera and point it at the front of my card.';
+    var seen = false;
+    try { seen = localStorage.getItem('arushCardSeen') === '1'; } catch (err) {}
+    if (mouse.matches && seen) { setMode('plain'); intro = 0; layout(); return; }
+    gateText.textContent = mouse.matches
+      ? 'Allow your camera once and hold up the front of my card.'
+      : 'Open your camera and point it at the front of my card.';
     document.getElementById('openCam').hidden = false;
   }).catch(function () {
     gateText.textContent = 'Scan the AR code on my card to open this page.';

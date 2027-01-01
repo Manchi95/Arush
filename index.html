@@ -184,7 +184,7 @@
         .flist { display: grid; gap: 12px; }
         .fitem { display: flex; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,.02); transition: border-color .25s, transform .25s; }
         .fitem:hover { border-color: rgba(34,211,238,.45); transform: translateX(4px); }
-        .fitem svg { width: 22px; height: 22px; flex: none; stroke: var(--cyan); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .fitem svg { width: 22px; height: 22px; flex: none; stroke: var(--#ff3333); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
         .fitem span { color: #c3cdda; font-size: .98rem; line-height: 1.45; }
         #spc { width: 100%; height: 260px; display: block; }
         .spc-note { padding: 12px 16px 16px; font-family: var(--mono); font-size: .74rem; color: var(--muted); border-top: 1px solid var(--line); }
@@ -216,9 +216,6 @@
         .bchips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
         .bchips span { font-family: var(--mono); font-size: .82rem; color: #c3cdda; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: rgba(255,255,255,.02); }
 
-        .cv-frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0b1017; }
-        .cv-frame iframe { width: 100%; height: 520px; border: 0; display: block; }
-        .cv-act { text-align: center; margin: 22px 0 0; }
 
         footer { margin-top: 84px; padding: 28px 0 40px; border-top: 1px solid var(--line); }
         .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: .78rem; color: #5f6b7b; }
@@ -255,7 +252,6 @@
             <a href="#education">Education</a>
             <a href="#research">Research</a>
             <a href="#projects">Projects</a>
-            <a href="#cv" class="cta">CV</a>
         </div>
     </div>
 </nav>
@@ -268,9 +264,68 @@
             <div class="status"><span class="dot"></span>Sri Lanka · Materials Science Engineer</div>
             <h1>Arush</h1>
             <div class="tagline">Innovation · Problem Solving · Process Excellence</div>
+<!-- VOICE GUIDE START -->
+<div id="vg">
+<style>
+#vg{--vg:var(--cyan);margin:0 0 26px}
+#vg .cols{display:flex;gap:6px;height:72px;align-items:center;margin-bottom:12px}
+#vg .col{display:flex;flex-direction:column;justify-content:center;gap:2px}
+#vg .seg{width:18px;height:3px;background:#ff3333;opacity:.14}
+#vg .seg.on{opacity:1}
+#vg .row{display:flex;flex-wrap:wrap;gap:8px}
+#vg button{background:rgba(255,255,255,.03);color:var(--white);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-family:var(--mono);font-size:.76rem;cursor:pointer}
+#vg button:hover,#vg button:focus-visible{border-color:var(--vg)}
+#vg p{margin:10px 0 0;max-width:540px;font-size:.9rem}
+#vg p:empty{display:none}
+</style>
+<div class="cols" aria-hidden="true"></div>
+<div class="row">
+<button type="button" data-q="hello">Meet the guide</button>
+<button type="button" data-q="about">About Arush</button>
+<button type="button" data-q="projects">Projects</button>
+<button type="button" data-q="research">Research</button>
+<button type="button" data-q="stop">Stop</button>
+</div>
+<p aria-live="polite"></p>
+<script>
+(function(){
+var root=document.getElementById('vg'),box=root.querySelector('.cols'),cap=root.querySelector('p');
+var lines={
+hello:"Good day. I am the guide to this website. I am calm, precise, and only occasionally pleased with myself. Where shall we begin?",
+about:"Arush is a materials science engineer in Sri Lanka, working in quality assurance. Arush studied at the University of Moratuwa.",
+projects:"The projects cover community, education, industry, automation and product development. Do scroll down. They are far more interesting than my lights.",
+research:"The research includes a 2020 symposium paper on perovskite materials for solar cells. A bright subject, if I may say so."
+};
+var counts=[11,15,11],cols=counts.map(function(n){
+var c=document.createElement('div');c.className='col';
+for(var i=0;i<n;i++){var s=document.createElement('div');s.className='seg';c.appendChild(s);}
+box.appendChild(c);return c;});
+var timer;
+function level(v){cols.forEach(function(c,i){
+var m=(counts[i]-1)/2,h=v*(i===1?1:0.7)*(m+0.5);
+Array.prototype.forEach.call(c.children,function(s,k){s.classList.toggle('on',v>0&&Math.abs(k-m)<h);});});}
+function stop(){clearInterval(timer);level(0);if(window.speechSynthesis)speechSynthesis.cancel();}
+function say(text){
+stop();cap.textContent=text;
+if(window.speechSynthesis){
+var u=new SpeechSynthesisUtterance(text),v=speechSynthesis.getVoices();
+u.voice=v.find(function(x){return /Daniel|Ryan|George|UK English Male/i.test(x.name);})||null;
+u.lang='en-GB';u.rate=0.95;u.pitch=0.85;speechSynthesis.speak(u);}
+var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,k=0,end=text.split(' ').length*4+5;
+if(still){level(0.6);}
+timer=setInterval(function(){k++;if(!still)level(k%9===0?0:0.25+Math.random()*0.75);if(k>end){clearInterval(timer);level(0);}},100);
+}
+root.addEventListener('click',function(e){
+var q=e.target.getAttribute('data-q');if(!q)return;
+if(q==='stop'){stop();cap.textContent='';}else say(lines[q]);});
+window.addEventListener('pagehide',stop);
+level(0.45);
+})();
+</script>
+</div>
+<!-- VOICE GUIDE END -->
             <p class="lead">Arush is a Materials Science Engineer based in Sri Lanka. I turn inefficiencies into clarity and measurable progress through curiosity, deep work and practical innovation.</p>
             <div class="btns">
-                <a class="btn primary" href="#cv">View CV</a>
                 <a class="btn ghost" href="https://www.materialinsider.com/" target="_blank" rel="noopener">Materials Insider ↗</a>
                 <a class="btn ghost" href="https://www.linkedin.com/in/km-arush-800098146" target="_blank" rel="noopener">LinkedIn ↗</a>
             </div>
@@ -488,16 +543,6 @@
             <span>Root-cause analysis</span>
             <span>ISO management systems</span>
         </div>
-    </section>
-
-    <!-- CV -->
-    <section id="cv" class="reveal">
-        <div class="sec-head"><span class="idx">07</span><h2>Curriculum Vitae</h2><span class="rule"></span></div>
-        <p>Preview and download the full professional CV.</p>
-        <div class="cv-frame">
-            <iframe src="Arush-CV.pdf" loading="lazy" title="CV Preview"></iframe>
-        </div>
-        <p class="cv-act"><a href="Arush-CV.pdf" download="Arush-CV.pdf" class="btn primary">Download CV (PDF)</a></p>
     </section>
 
 </main>
